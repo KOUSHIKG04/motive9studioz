@@ -1,6 +1,6 @@
 /* All site content lives here. Edit copy, contact details and image paths in this file. */
 const CONFIG = {
-  whatsapp: '',            // TODO confirm: digits only with country code. Empty = WhatsApp opens and the visitor picks the chat.
+  whatsapp: '919663970048', // digits only, with country code
   instagram: 'https://www.instagram.com/motive_9_/',
   site: 'https://motive9media.vercel.app'
 };

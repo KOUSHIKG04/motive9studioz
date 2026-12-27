@@ -14,4 +14,4 @@ Single-page marketing site. Plain HTML, CSS and JavaScript, no build step. Open 
 
 **Add a film:** put the video in `assets/work/` and add a line to `FILMS` in `js/data.js`. To show it in the hero ring, add its loop to `RING`. The numbers in `DESK` are measured from the Bevazza film; update them if you change that film.
 
-**Before launch, confirm:** WhatsApp number (`CONFIG.whatsapp`), email, revision policy, pricing display, waitlist, domain, analytics tool. CTA, style and form events are already pushed to `window.dataLayer`.
+**Before launch, confirm:** revision policy, pricing display, waitlist, domain, analytics tool. CTA, style and form events are already pushed to `window.dataLayer`.

@@ -206,3 +206,4 @@ header{grid-template-columns:1fr auto auto;gap:8px}#menu{display:block;backgroun
 }
 @media(max-width:700px){.mk{flex:none}}
 @media(max-width:700px){.crew .ag{height:304px}.ag .nm b{line-height:1.15}}
+@media(max-width:380px){.crew{grid-auto-columns:54%}}

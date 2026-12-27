@@ -12,7 +12,7 @@ Single-page marketing site. Plain HTML, CSS and JavaScript, no build step. Open 
 
 **Assets:** characters (background removed, otherwise unaltered) are in `assets/team/`. Films and short silent loops are in `assets/work/`; each loop `c-name.mp4` has a still `c-name.webp`.
 
-**Tools tabs:** edit `TOOLS` in `js/data.js`; logos are in `assets/tools/`. Google Flow uses the Google mark, and VoiceStudio is redrawn from a screenshot. A tool with no icon, such as VN, shows its name in large type.
+**Tools tabs:** edit `TOOLS` in `js/data.js`; logos are in `assets/tools/`. Google Flow and VoiceStudio are redrawn from screenshots, without their dark tiles. A tool with no icon, such as VN, shows its name in large type.
 
 **Add a film:** put the video in `assets/work/` and add a line to `FILMS` in `js/data.js`. To show it in the hero ring, add its loop to `RING`. The numbers in `DESK` are measured from the Bevazza film; update them if you change that film.
 

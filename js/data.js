@@ -46,7 +46,7 @@ const WORKFLOWS = [
 ];
 // Tools shown in the tabs: tab name, host character, then [icon file in assets/tools, name, what it does]. No icon = the name is set large
 const TOOLS = [
-  ['Video', 'stockist', [['higgsfield','Higgsfield','Cinematic shots and camera moves'], ['google','Google Flow','Scenes and connected clips'], ['muse','Muse','Video clips from a prompt'], ['midjourney','Midjourney','Look frames and visual style']]],
+  ['Video', 'stockist', [['higgsfield','Higgsfield','Cinematic shots and camera moves'], ['googleflow','Google Flow','Scenes and connected clips'], ['muse','Muse','Video clips from a prompt'], ['midjourney','Midjourney','Look frames and visual style']]],
   ['LLM brain', 'producer', [['claude','Claude','The brain behind the team: planning, scripts and checks']]],
   ['Editing', 'editor', [['','VN','Quick cuts for Reels'], ['premiere','Premiere Pro','Full timeline edits'], ['davinci','DaVinci Resolve','Colour grade and finish']]],
   ['Voice and sound', 'media', [['elevenlabs','ElevenLabs','Voiceover and sound'], ['voicestudio','VoiceStudio','Voice creation']]]

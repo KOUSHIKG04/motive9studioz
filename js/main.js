@@ -16,7 +16,11 @@ $('.films').innerHTML = FILMS.map((f, i) => `<article class="film">${puff(f.by)}
 $('.films').onclick = e => { const b = e.target.closest('[data-open]'); if (b) openFilm(b.dataset.open); };
 $$('.m9').forEach(e => e.innerHTML = `<svg viewBox="100 90 1640 940" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="${M9}"/></svg>`);
 $$('[data-p]').forEach(e => e.insertAdjacentHTML('afterbegin', puff(e.dataset.p)));
-$('.values').innerHTML = VALUES.map(([p, h, t]) => `<li>${puff(p)}<h3>${h}</h3><p>${t}</p></li>`).join('');
+$('#kit').innerHTML = TOOLS.map(([n], i) => `<button role="tab" id="kt${i}" aria-controls="kp${i}" aria-selected="${!i}" tabindex="${i ? -1 : 0}">${n}</button>`).join('');
+$('.kits').innerHTML = TOOLS.map(([n, p, t], i) => `<div class="kitp" role="tabpanel" id="kp${i}" aria-labelledby="kt${i}" ${i ? 'hidden' : ''}>${puff(p)}<ul>${t.map(([f, name, d], j) => `<li style="--i:${j}"><img src="assets/tools/${f}.svg" alt="" width="96" height="96"><h4>${name}</h4><p>${d}</p></li>`).join('')}</ul></div>`).join('');
+const pickKit = i => { $$('#kit button').forEach((b, j) => { b.setAttribute('aria-selected', j === i); b.tabIndex = j === i ? 0 : -1; }); $$('.kitp').forEach((p, j) => p.hidden = j !== i); track('tool_tab', TOOLS[i][0]); };
+$('#kit').onclick = e => { const b = e.target.closest('button'); if (b) pickKit($$('#kit button').indexOf(b)); };
+$('#kit').onkeydown = e => { const n = TOOLS.length, i = $$('#kit button').indexOf(e.target), to = { ArrowRight: i + 1, ArrowLeft: i - 1 + n, Home: 0, End: n - 1 }[e.key]; if (to == null || i < 0) return; e.preventDefault(); pickKit(to % n); $$('#kit button')[to % n].focus(); };
 $('#rules').innerHTML = RULES.map(r => `<li>${r}</li>`).join('');
 $('.caps').innerHTML = CAPS.map(r => `<li>${r}</li>`).join('');
 $('#qa').innerHTML = FAQ.map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${q}</summary><p>${a}</p></details>`).join('');

@@ -44,15 +44,12 @@ const WORKFLOWS = [
   { name:'Raw Video Editor', agent:'editor', art:'raw', c:'#F0503C', line:'Polish my raw footage', text:'Send raw footage. We remove silences, add jump cuts, captions and B-roll, and restructure it hook-first in any on-camera style. Podcast clipping and long-video-to-Reels too.' },
   { name:'UGC / Product Ad', agent:'stockist', art:'product', c:'#B9A3F0', line:'Sell my product', text:'Send a script and a product. You get a UGC-style ad, a CGI product hero, a UI or app demo, and a comment-keyword CTA.' }
 ];
-const VALUES = [
-  ['producer','Full team, one system','Script, edit, sound, lighting, brand and QC, with no gaps.'],
-  ['stylist','Brand-locked','Exact logo, colours and fonts in every video. The style stays, the theme swaps.'],
-  ['qc','Quality gate','Frame-by-frame QC at 92/100 before delivery.'],
-  ['stockist','A style for every goal','38+ styles, from faceless explainers to a realistic AI presenter.'],
-  ['copier','Reference matching','Send a viral reference and we rebuild its style with your content.'],
-  ['editor','Consistent series','The same look across a month of content.'],
-  ['media','Silence control','Dialogue gaps are measured from the waveform, so no awkward pauses.'],
-  ['narrator','Honest production','No invented proof, no fake lip-sync, licensed assets only.']
+// Tools shown in the tabs: tab name, host character, then [icon file in assets/tools, name, what it does]
+const TOOLS = [
+  ['Video', 'stockist', [['higgsfield','Higgsfield','Cinematic shots and camera moves'], ['google','Google Flow','Scenes and connected clips'], ['muse','Muse','Video clips from a prompt'], ['midjourney','Midjourney','Look frames and visual style']]],
+  ['LLM brain', 'producer', [['claude','Claude','The brain behind the team: planning, scripts and checks']]],
+  ['Editing', 'editor', [['vn','VN','Quick cuts for Reels'], ['premiere','Premiere Pro','Full timeline edits'], ['davinci','DaVinci Resolve','Colour grade and finish']]],
+  ['Voice and sound', 'media', [['elevenlabs','ElevenLabs','Voiceover and sound'], ['openai','Whisper','Speech to text for timed captions']]]
 ];
 const STEPS = [
   ['producer','Intake','Share your goal, topic, logo, colours, footage and deadline. Style, format and budget are confirmed before any paid generation.'],

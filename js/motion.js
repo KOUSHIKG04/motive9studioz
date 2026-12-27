@@ -84,7 +84,7 @@ if (!calm) {
   $$('main h2').forEach(h => { let n = 0; const walk = e => [...e.childNodes].forEach(c => { if (c.nodeType === 3) { const f = document.createDocumentFragment(); c.data.split(/(\s+)/).forEach(w => { if (!w.trim()) return f.append(w); const o = document.createElement('i'), q = document.createElement('i'); o.className = 'wd'; q.textContent = w; q.style.transitionDelay = n++ * .055 + 's'; o.append(q); f.append(o); }); c.replaceWith(f); } else walk(c); }); walk(h); });
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -9% 0px' });
   $$('main h2,.host').forEach(e => io.observe(e));
-  $$('.values,.crew,.films,.flows,#rules,.caps,#cases,.versus,#qa').forEach(g => [...g.children].forEach((e, i) => { e.classList.add('rv'); e.style.setProperty('--d', i % 4 * .08 + 's'); io.observe(e); }));
+  $$('.crew,.films,.flows,#rules,.caps,#cases,.versus,#qa').forEach(g => [...g.children].forEach((e, i) => { e.classList.add('rv'); e.style.setProperty('--d', i % 4 * .08 + 's'); io.observe(e); }));
 }
 
 /* 6. Depth on pointer: cards tilt, characters lean, buttons pull */

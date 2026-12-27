@@ -49,7 +49,7 @@ const TOOLS = [
   ['Video', 'stockist', [['higgsfield','Higgsfield','Cinematic shots and camera moves'], ['google','Google Flow','Scenes and connected clips'], ['muse','Muse','Video clips from a prompt'], ['midjourney','Midjourney','Look frames and visual style']]],
   ['LLM brain', 'producer', [['claude','Claude','The brain behind the team: planning, scripts and checks']]],
   ['Editing', 'editor', [['','VN','Quick cuts for Reels'], ['premiere','Premiere Pro','Full timeline edits'], ['davinci','DaVinci Resolve','Colour grade and finish']]],
-  ['Voice and sound', 'media', [['elevenlabs','ElevenLabs','Voiceover and sound'], ['openai','Whisper','Speech to text for timed captions']]]
+  ['Voice and sound', 'media', [['elevenlabs','ElevenLabs','Voiceover and sound'], ['voicestudio','VoiceStudio','Voice creation']]]
 ];
 const STEPS = [
   ['producer','Intake','Share your goal, topic, logo, colours, footage and deadline. Style, format and budget are confirmed before any paid generation.'],

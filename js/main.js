@@ -45,6 +45,7 @@ const houseCard = h => `<article class="hs">${art(h.art, h.c, h.n)}<div><h3>${h.
 const show = g => {
   $('.house').innerHTML = g === 'All' || g === 'House' ? HOUSE.map(houseCard).join('') : g === 'Workflows' ? WORKFLOWS.map(houseCard).join('') : '';
   $('.lib').innerHTML = LIBRARY.filter(l => g === 'All' || l.g === g).map(l => `<button class="lb" data-style="${l.name}" aria-label="${l.name}, make mine in this style">${art(l.art, l.c, l.n)}${l.name}<small>${l.g}</small></button>`).join('');
+  $('.house').scrollLeft = $('.lib').scrollLeft = 0;
 };
 show('All');
 $('#filter').onclick = e => { const b = e.target.closest('button'); if (!b) return; $$('#filter button').forEach(x => x.setAttribute('aria-pressed', x === b)); show(b.textContent); track('style_filter', b.textContent); };
@@ -68,9 +69,10 @@ const N = 18, step = 360 / N;
 cyl.innerHTML = Array.from({ length: N }, (_, i) => { const [c, f] = RING[i % 9]; return `<div class="rc">${puff(AGENTS[i % 11].id)}<button tabindex="-1" data-film="${f}" aria-label="Play ${FILMS[f].name}">${clip(c)}<small>${FILMS[f].name}</small></button></div>`; }).join('');
 $$('.rc>.puff').forEach(p => p.loading = 'eager');
 const cards = $$('.rc'); let rot = 0, vel = calm ? 0 : -9, drag = null, moved = 0, seen = true, target = null;
+const lean = matchMedia('(max-width:700px)'), saver = navigator.connection?.saveData; /* phones load and play only the clip in front */
 const place = () => {
   const w = cards[0].offsetWidth, rad = (w + w * .13) / (2 * Math.tan(Math.PI / N)); cyl.style.setProperty('--rz', rad + 'px');
-  cards.forEach((c, i) => { let a = ((i * step + rot) % 360 + 540) % 360 - 180; const on = Math.abs(a) < 72; play(c, on && seen); c.style.visibility = on ? 'visible' : 'hidden'; if (on) c.style.transform = `rotateY(${-a}deg) translateZ(${-rad}px)`; });
+  cards.forEach((c, i) => { let a = ((i * step + rot) % 360 + 540) % 360 - 180; const on = Math.abs(a) < 72; play(c, on && seen && !saver && (!lean.matches || Math.abs(vel) < .2 && Math.abs(a) < step * .6)); c.style.visibility = on ? 'visible' : 'hidden'; if (on) c.style.transform = `rotateY(${-a}deg) translateZ(${-rad}px)`; });
 };
 const play = (c, on) => { if (c._on === on || calm) return; c._on = on; const v = c._v || (c._v = $('video', c)); if (on) { if (!v.src) v.src = v.dataset.clip; v.play().catch(() => {}); } else v.pause(); };
 place(); addEventListener('resize', place);

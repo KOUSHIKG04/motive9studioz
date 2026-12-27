@@ -44,7 +44,7 @@ else {
 
 /* 2. Clips play only while they are on screen */
 if (!calm) {
-  const io = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting: on }) => { if (on) { if (!v.src) v.src = v.dataset.clip; v.play().catch(() => {}); } else v.pause(); }), { rootMargin: '80px' });
+  const io = new IntersectionObserver(es => es.forEach(({ target: v, intersectionRatio: r }) => { if (r > (matchMedia('(max-width:700px)').matches ? .5 : 0)) { if (!v.src) v.src = v.dataset.clip; v.play().catch(() => {}); } else v.pause(); }), { rootMargin: '80px', threshold: [0, .01, .5, .6] });
   $$('.film video').forEach(v => io.observe(v));
 }
 

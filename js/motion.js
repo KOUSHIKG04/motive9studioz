@@ -17,6 +17,9 @@ else {
   const measure = () => {
     const P = pin.getBoundingClientRect(), W = P.width, H = P.height, narrow = W < 700, big = narrow ? W / 3.1 : Math.min(250, W / 6.2);
     fly.style.setProperty('--big', big + 'px');
+    /* close the empty bands above and below the centred sentence */
+    const T = $('#lit').getBoundingClientRect(), gap = narrow ? 56 : 72;
+    lit.style.marginTop = -Math.max(0, T.top - P.top - gap) + 'px'; lit.style.marginBottom = -Math.max(0, P.bottom - T.bottom - gap) + 'px';
     geo = slots.map((s, i) => {
       const r = s.getBoundingClientRect(), row = narrow ? i % 2 : 0, n = narrow ? (row ? 3 : 4) : 7, col = narrow ? i >> 1 : i;
       return { x0: (col + .5) * W / n - big / 2, y0: H - big * (narrow ? (row ? 1.62 : .98) : 1.06) , x1: r.left - P.left + r.width / 2 - big / 2, y1: r.top - P.top + r.height / 2 - big / 2, s: r.width * 1.12 / big };
@@ -27,7 +30,7 @@ else {
     const top = lit.offsetTop, H = innerHeight, run = lit.offsetHeight - H, p = (scrollY - top) / run, intro = (scrollY - top + H * .75) / (H * .75);
     if (intro < -.3 || p > 1.4) return;
     const read = clamp((p - .1) / .62) * (spans.length + 3);
-    spans.forEach((s, i) => { if (!s.classList.contains('in')) s.style.setProperty('--o', p < .04 ? 0 : .16 + clamp(read - i) * .84); });
+    spans.forEach((s, i) => { if (!s.classList.contains('in')) s.style.setProperty('--o', .26 + clamp(read - i) * .74); });
     men.forEach((m, i) => {
       const g = geo[i]; if (!g) return;
       const at = spans.indexOf(slots[i]), t = ease(clamp((read - at + 5) / 5)), up = 1 - (1 - clamp(intro * 1.7 - i * .1)) ** 3, off = clamp((p - .84 - i * .012) / .16);

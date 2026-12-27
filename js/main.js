@@ -35,7 +35,7 @@ const SAY = 'Producer plans it, @producer Narrator scripts it, @narrator Editor 
 $('#lit').innerHTML = SAY.split(' ').map(w => w[0] === '@' ? `<span class="in">${puff(w.slice(1))}</span>` : `<span>${w}</span>`).join(' ');
 
 /* styles gallery */
-const GROUPS = ['All', 'House', 'On camera', 'Faceless', 'Podcast', 'YouTube', 'Workflows'];
+const GROUPS = ['All', 'House', 'On camera', 'Faceless', 'Podcast', 'YouTube', 'Workflows'].filter(g => !HIDDEN.includes(g));
 $('#filter').innerHTML = GROUPS.map((g, i) => `<button aria-pressed="${!i}">${g}</button>`).join('');
 const houseCard = h => `<article class="hs">${art(h.art, h.c, h.n)}<div><h3>${h.name}</h3><p>${h.text}</p>${h.best ? `<p class="best">Best for: ${h.best}</p>` : ''}<button class="mk" data-style="${h.name}">Make mine in this style</button></div></article>`;
 const show = g => {
@@ -54,7 +54,7 @@ $('.goals').onclick = e => { const i = $$('.goals button').indexOf(e.target); if
 
 /* style choice carries into the enquiry form */
 const opt = (l, a) => `<optgroup label="${l}">${a.map(s => `<option>${s.name}</option>`).join('')}</optgroup>`;
-$('#f-style').innerHTML = '<option>Help me choose</option>' + opt('House styles', HOUSE) + ['On camera', 'Faceless', 'Podcast', 'YouTube'].map(g => opt(g, LIBRARY.filter(l => l.g === g))).join('') + opt('Workflows', WORKFLOWS);
+$('#f-style').innerHTML = '<option>Help me choose</option>' + opt('House styles', HOUSE) + ['On camera', 'Faceless', 'Podcast', 'YouTube'].filter(g => !HIDDEN.includes(g)).map(g => opt(g, LIBRARY.filter(l => l.g === g))).join('') + opt('Workflows', WORKFLOWS);
 const choose = (style, g) => { $('#f-style').value = style; const w = { 'Reference Copier': 'Copy a reference', 'Raw Video Editor': 'Edit my footage', 'UGC / Product Ad': 'Sell', 'NOT REAL Presenter': 'AI presenter' }[style]; if (g || w) $('#f-goal').value = g || w; if ($('#brief').hidden) $('#edit').click(); $('#contact').scrollIntoView(); track('style_click', style); };
 document.addEventListener('click', e => { const s = e.target.closest('[data-style]'), t = e.target.closest('[data-track]'); if (s) choose(s.dataset.style, s.dataset.goal); if (t) track('cta_click', t.dataset.track); });
 

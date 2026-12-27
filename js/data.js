@@ -30,12 +30,15 @@ const HOUSE = [
   { name:'Vox Collage', art:'collage', c:'#F27F9B', text:'Cut-out paper and photo layers with a 3D camera fly-through.', best:'Story, history and documentary topics' }
 ];
 const L = (g, s) => s.split('|').map(x => { const [name, art, c] = x.split(':'); return { g, name, art, c: '#' + c }; });
+// Style groups kept in the file but not shown on the site. Empty the list to bring YouTube back,
+// then set the count in the #styles heading in index.html to thirty-two.
+const HIDDEN = ['YouTube'];
 const LIBRARY = [
   ...L('On camera', 'Giant Text Behind Head:behind:FFF21A|Glass UI Graphics:glass:6EC1F5|Stacked Word Captions:stack:F0803C|Glowing Keywords:glow:7FD6C2|Chrome Serif Text:serif:C9CCD2|Dark Spotlight Text:spot:FFF21A|Gradient Backdrop Explainer:presenter:F27F9B|Split-Screen Whiteboard:split:F4F1E4|Numbered List Overlay:list:B9A3F0|Black-Stage Pop-Out:pop:F0503C|Scrapbook Collage:collage:7FD6C2|Video-on-Top Reaction:react:6EC1F5|Big-Word App Cards:avatar:F0803C|Paper Pop-Out:pop:F4F1E4|Demo Board Shorts:board:FFF21A|Long Video to Reels:wide:F0503C'),
   ...L('Faceless', 'Product Launch Promo:product:F27F9B|SaaS Product Demo:saas:6EC1F5|Faceless B-Roll Reel:land:F0803C|Narrated Motion Graphics:cgi:FFF21A|Paper Cutout Explainer:collage:F4F1E4|Clean Grey Explainer:saas:C9CCD2|Feature News Reel:news:F0503C|Museum Poster Reel:serif:F0C46C|Dreamy Landscape Explainer:land:B9A3F0'),
   ...L('Podcast', 'Podcast Clip Styles:podcast:FFF21A'),
   ...L('YouTube', 'Full Edit:wide:FFF21A|Hook Intro:spot:F0503C|B-Roll Edit:land:7FD6C2|Simple Cuts:wide:6EC1F5|Split Captions:split:F27F9B|Flower Collage Intro:collage:F0803C')
-];
+].filter(l => !HIDDEN.includes(l.g));
 const WORKFLOWS = [
   { name:'Reference Copier', agent:'copier', art:'ref', c:'#6EC1F5', line:'Copy that viral reel', text:'Send a reference video. We recreate its style, motion graphics, layout, timing and lighting with your content. Style system only, and similarity scored.' },
   { name:'Raw Video Editor', agent:'editor', art:'raw', c:'#F0503C', line:'Polish my raw footage', text:'Send raw footage. We remove silences, add jump cuts, captions and B-roll, and restructure it hook-first in any on-camera style. Podcast clipping and long-video-to-Reels too.' },

@@ -6,7 +6,7 @@ const CONFIG = {
 };
 const M9 = 'M120 111Q122 104 131 108L537 543L945 108Q954 104 956 114V1012H849V370L548 692Q537 704 526 692L225 370V1012H120ZM1108 1012V905H1440C1556 905 1611 850 1611 708H1360C1172 708 1094 630 1094 442C1094 254 1172 176 1360 176H1452C1640 176 1717 254 1717 442V680C1717 920 1650 1012 1440 1012ZM1360 281C1240 281 1198 322 1198 442C1198 560 1240 601 1360 601H1610V442C1610 322 1570 281 1452 281Z';
 
-/* To use the supplied renders, add img:'assets/team/01-producer.png' to an agent; it replaces the drawn character everywhere. */
+/* Character renders: assets/team. File names per character are listed at the top of js/art.js. */
 const AGENTS = [
   { id:'producer',   name:'Producer',           role:'Runs intake, brand profile, budget and delivery.', in:'Client brief, logo, colours, deadline', out:'Production plan, brand profile, delivery pack' },
   { id:'narrator',   name:'Script Narrator',    role:'Writes fact-checked scripts, hooks and CTAs.', in:'Topic, resources, style choice', out:'Final script with a fact and source log' },
@@ -91,3 +91,25 @@ const FAQ = [
   ['What does it cost?','Pricing is by enquiry for now. The cost is estimated before any paid generation, so there is no surprise spend.'],
   ['Can I buy Studio Master as a skill?','Not yet. Today it is the system behind Motive9’s client videos.']
 ];
+
+
+/* Films shown in the hero ring, the work section and the player. */
+const FILMS = [
+  { id:'bevazza', name:'Bevazza', text:'Four flavours, one splash each, one line-up.', src:'assets/work/bevazza.mp4', still:'pop', by:'stockist', secs:20 },
+  { id:'fresco1', name:'Fresco Mango and Orange', text:'Fruit breaks apart and lands as the finished cup.', src:'assets/work/fresco1.mp4', still:'mango', by:'light', secs:15 },
+  { id:'fresco2', name:'Fresco Pineapple', text:'A garden splash that ends on the full range.', src:'assets/work/fresco2.mp4', still:'pineapple', by:'media', secs:15 }
+];
+const RING = [['pop',0],['mango',1],['strawberry',0],['pineapple',2],['blueberry',0],['orange',1],['guava',0],['trio',2],['range',0]];
+
+/* Editing desk. Cuts, captions and sound levels were measured from the Bevazza film. */
+const DESK = {
+  film: 0, length: 20.01,
+  cuts: [0, 4, 9, 10.45, 11.9, 13.43, 15, 20.01],
+  thumbs: ['guava','pop','guava','strawberry','strawberry','blueberry','range'],
+  captions: [[2.4,4,'Meet Bevazza'],[7,9,'Made to pop'],[9.4,10.45,'Chilli guava'],[10.6,11.9,'Strawberry'],[11.9,13.43,'Cranberry'],[13.43,15,'Blueberry'],[16,17,'Zero alcohol'],[17,18,'Full vibe'],[18,20.01,'Bevazza']],
+  sound: [4,22,100,88,54,72,72,55,74,84,71,57,18,3,3,25,16,83,73,67,80,69,95,78,28,66,58,68,30,34,10,9,6,30,74,74,32,10,31,53,81,22,17,34,61,69,23,12,22,77,59,16,17,8,3,28,28,66,96,53,29,26,79,55,19,55,70,20,20,15,8,3],
+  brief: 'Make a CGI product film for our drink range. Vertical, fast, end on the line-up.',
+  jobs: [['analyser','Plans seven shots'],['stockist','Preps cans, fruit and splash'],['editor','Cuts to the beat'],['specialist','Sets every caption'],['media','Mixes music and effects'],['qc','Checks the final frame']],
+  facts: [['Format','720 × 1280'],['Length','20 seconds'],['Shots','7'],['Average shot','2.9 seconds'],['Captions','9'],['Frame rate','30 fps']],
+  colours: ['#C0CF9A','#E9495E','#820019','#38027D','#AC1435']
+};

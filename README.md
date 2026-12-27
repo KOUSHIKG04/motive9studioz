@@ -6,9 +6,12 @@ Single-page marketing site. Plain HTML, CSS and JavaScript, no build step. Open 
 |---|---|
 | Copy, styles, team, FAQ, WhatsApp number | `js/data.js` |
 | Colours, type, layout | `css/style.css` (tokens at the top) |
-| Drawn characters and style previews | `js/art.js` |
-| Behaviour | `js/main.js` |
+| Character files, stills and style previews | `js/art.js` |
+| Behaviour: ring, filters, process, form, film player | `js/main.js` |
+| Motion: team flight, desk timeline, reveals, tilt | `js/motion.js` |
 
-**Swap in the real character renders:** put them in `assets/team/` and add `img: 'assets/team/01-producer.png'` to that agent in `js/data.js`.
+**Assets:** characters (background removed, otherwise unaltered) are in `assets/team/`. Films and short silent loops are in `assets/work/`; each loop `c-name.mp4` has a still `c-name.webp`.
+
+**Add a film:** put the video in `assets/work/` and add a line to `FILMS` in `js/data.js`. To show it in the hero ring, add its loop to `RING`. The numbers in `DESK` are measured from the Bevazza film; update them if you change that film.
 
 **Before launch, confirm:** WhatsApp number (`CONFIG.whatsapp`), email, revision policy, pricing display, waitlist, domain, analytics tool. CTA, style and form events are already pushed to `window.dataLayer`.

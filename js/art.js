@@ -1,81 +1,45 @@
-/* Drawn characters and style previews. Everything is inline SVG so it stays sharp and light. */
-let uid = 0;
-const BODY = {
-  producer:  ['#FFF6A0','#FFD91A','#B98200','M86 34h28q38 0 38 38v76q0 38-38 38H86q-38 0-38-38V72q0-38 38-38Z',100,98],
-  narrator:  ['#A6F2E6','#1FB5A3','#0A5F58','M100 26a80 80 0 1 1 0 160a80 80 0 1 1 0-160Z',100,96],
-  editor:    ['#FFB3A1','#F0503C','#8E1C12','M100 14q48 0 48 48v78q0 48-48 48t-48-48V62q0-48 48-48Z',100,76],
-  light:     ['#D5FBE3','#7ADBA4','#2C8658','M74 28h52q46 0 46 46v66q0 46-46 46H74q-46 0-46-46V74q0-46 46-46Z',100,90],
-  stylist:   ['#EDE4FF','#B49AF0','#6243AE','M100 10C116 44 168 78 168 126a68 62 0 0 1-136 0C32 78 84 44 100 10Z',100,112],
-  media:     ['#FFD6A0','#FF9226','#A64C00','M100 50c56 0 88 28 88 66s-32 66-88 66-88-28-88-66 32-66 88-66Z',100,108],
-  analyser:  ['#CDEBFF','#5DB9F2','#1A6BA6','M100 12c40 0 62 38 62 88s-22 88-62 88-62-38-62-88 22-88 62-88Z',100,84],
-  specialist:['#FFD3E4','#F57FB0','#A4305F','M100 18q20 0 32 22l48 88q22 54-34 56H54q-56-2-34-56l48-88q12-22 32-22Z',100,112],
-  stockist:  ['#F3C396','#C4743A','#6A3410','M56 48h88q42 0 42 42v50q0 42-42 42H56q-42 0-42-42V90q0-42 42-42Z',100,104],
-  qc:        ['#FFFDF2','#F1E6C6','#A8946A','M100 14q50 0 50 50v72q0 52-50 52t-50-52V64q0-50 50-50Z',100,80],
-  copier:    ['#85858C','#34343A','#0C0C0F','M100 10C116 44 168 78 168 126a68 62 0 0 1-136 0C32 78 84 44 100 10Z',100,104]
-};
-const ACC = {
-  producer:[ '', '<path d="M46 62q0-46 54-46t54 46q-54-14-108 0Z" fill="#1b1b1b"/><path d="M58 40q14-16 38-18" stroke="#5a5a5a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M44 62q56-18 112 0 24 4 30 14-40-8-86-6-38 0-54 4-6-6-2-12Z" fill="#0d0d0d"/><circle cx="100" cy="16" r="5" fill="#333"/>'],
-  narrator:['', '<g fill="#fff" fill-opacity=".22" stroke="#0b3f3b" stroke-width="5"><circle cx="74" cy="96" r="25"/><circle cx="126" cy="96" r="25"/></g><path d="M58 88q6-10 16-10M110 88q6-10 16-10" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".8"/>'],
-  editor:['<g transform="rotate(-10 82 120)"><path d="M78 112h9v34h-9z" fill="#c9ced6"/><path d="M70 98a13 13 0 0 0 8 16h9a13 13 0 0 0 8-16l-7 7h-11Z" fill="#dfe3e8"/></g><path d="M112 94h12v24h-12z" fill="#FFF21A"/><path d="M116 116h4v26h-4z" fill="#dfe3e8"/>','front'],
-  light:['', '<path d="M100 122c-8-10-24-8-30 0-6 7-14 7-20 2 4 16 36 20 50 8 14 12 46 8 50-8-6 5-14 5-20-2-6-8-22-10-30 0Z" fill="#141414"/><path d="M76 122q8-6 16-1" stroke="#555" stroke-width="3" fill="none" stroke-linecap="round"/>'],
-  stylist:['', '<path d="M46 98q54-10 108 0l-4 18q-6 18-26 16-16-2-20-20h-8q-4 18-20 20-20 2-26-16Z" fill="#0d0d0f"/><path d="M58 106l14-3-8 18ZM114 105l14-2-10 18Z" fill="#fff" opacity=".28"/>'],
-  media:['<path d="M22 106Q24 26 100 26t78 80" fill="none" stroke="#1b1b1b" stroke-width="13"/>', '<rect x="4" y="88" width="26" height="50" rx="13" fill="#1b1b1b"/><rect x="170" y="88" width="26" height="50" rx="13" fill="#1b1b1b"/><path d="M18 134q4 28 46 28" stroke="#1b1b1b" stroke-width="6" fill="none"/><rect x="58" y="154" width="24" height="15" rx="7.500" fill="#1b1b1b"/>'],
-  analyser:['', '<path d="M150 148l24 32" stroke="#1b1b1b" stroke-width="13" stroke-linecap="round"/><circle cx="136" cy="128" r="29" fill="#fff" fill-opacity=".35" stroke="#1b1b1b" stroke-width="8"/><path d="M120 122q4-12 16-12" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>'],
-  specialist:['', '<g transform="rotate(-8 134 156)"><rect x="106" y="134" width="50" height="46" rx="5" fill="#fff"/><path d="M114 146h34M114 156h34M114 166h20" stroke="#c98" stroke-width="4"/></g><g transform="rotate(32 164 142)"><path d="M158 108h12v48l-6 12-6-12Z" fill="#FFF21A"/><path d="M158 108h12v8h-12z" fill="#e66"/><path d="M161 162l3 6 3-6Z" fill="#222"/></g>'],
-  stockist:['<rect x="34" y="10" width="42" height="50" rx="4" fill="#fff" transform="rotate(-12 55 35)"/><rect x="40" y="16" width="30" height="28" fill="#6EC1F5" transform="rotate(-12 55 35)"/><rect x="82" y="4" width="42" height="54" rx="4" fill="#1b1b1b"/><path d="M88 10v44M118 10v44" stroke="#fff" stroke-width="4" stroke-dasharray="4 5"/><rect x="128" y="14" width="40" height="46" rx="4" fill="#fff" transform="rotate(12 148 37)"/><rect x="134" y="20" width="28" height="24" fill="#F27F9B" transform="rotate(12 148 37)"/>', '<path d="M42 50v130M158 50v130" stroke="#4a2408" stroke-width="13"/><rect x="34" y="128" width="16" height="13" rx="3" fill="#e8c46a"/><rect x="150" y="128" width="16" height="13" rx="3" fill="#e8c46a"/>'],
-  qc:['', '<path d="M118 160l-7 28 13-6 9 11 5-30Z" fill="#c58a00"/><circle cx="126" cy="146" r="23" fill="#F3B81A"/><circle cx="126" cy="146" r="17" fill="#FFDB5C"/><path d="M116 146l7 8 13-15" stroke="#6b4800" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'],
-  copier:['', '<circle cx="100" cy="154" r="27" fill="#0a0a0c" stroke="#8b8b92" stroke-width="5"/><circle cx="100" cy="154" r="16" fill="#25406b"/><circle cx="100" cy="154" r="8" fill="#0a0a12"/><circle cx="93" cy="146" r="5" fill="#cfe3ff"/>']
-};
-const inner = id => puff(id, '', true).replace(/<svg[^>]*>/, '').replace('</svg>', '');
-function puff(id, cls = '', drawn = false) {
-  const a = AGENTS.find(x => x.id === id);
-  if (a && a.img && !drawn) return `<img class="puff ${cls}" src="${a.img}" alt="${a.name}" loading="lazy" width="200" height="200">`;
-  const [hi, mid, lo, d, cx, ey] = BODY[id], n = 'p' + (++uid), [back, front] = ACC[id];
-  const pocket = id === 'editor', shades = id === 'stylist';
-  const eyes = shades ? '' : [-26, 26].map(o => `<circle cx="${cx + o}" cy="${ey}" r="18" fill="#fff"/><g class="pu"><circle cx="${cx + o * .88}" cy="${ey + 1}" r="10" fill="#111"/><circle cx="${cx + o * .88 + 4}" cy="${ey - 4}" r="3.500" fill="#fff"/></g>`).join('');
-  return `<svg class="puff ${cls}" viewBox="0 0 200 200" aria-hidden="true"><defs>
-<radialGradient id="${n}" cx=".36" cy=".24" r=".88"><stop offset="0" stop-color="${hi}"/><stop offset=".42" stop-color="${mid}"/><stop offset="1" stop-color="${lo}"/></radialGradient>
-<radialGradient id="${n}h"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-<clipPath id="${n}c"><path d="${d}"/></clipPath></defs>${pocket ? '' : back}
-<path d="${d}" fill="url(#${n})"/><g clip-path="url(#${n}c)" fill="none">
-<path d="M0 66q100 26 200 0M0 132q100 28 200 0" stroke="${lo}" stroke-opacity=".34" stroke-width="5"/><path d="M0 72q100 26 200 0M0 138q100 28 200 0" stroke="${hi}" stroke-opacity=".4" stroke-width="4"/>
-<ellipse cx="68" cy="50" rx="40" ry="20" fill="url(#${n}h)" transform="rotate(-24 68 50)"/><ellipse cx="140" cy="170" rx="44" ry="13" fill="url(#${n}h)" opacity=".4" transform="rotate(-14 140 170)"/></g>
-${pocket ? back + `<path d="M64 128h72v28q0 16-16 16H80q-16 0-16-16Z" fill="#c93524"/><path d="M64 128h72" stroke="#7d160d" stroke-width="5"/><path d="M70 136v18q0 12 12 12h36q12 0 12-12v-18" stroke="#ffb3a1" stroke-width="2" stroke-dasharray="5 4" fill="none"/>` : ''}
-${eyes}${pocket ? '' : front}</svg>`;
-}
+/* Supplied character renders and style previews built from the studio's own footage. */
+const FILES = { producer: '01-producer', narrator: '02-script-narrator', editor: '03-editor', light: '04-light-boy', stylist: '05-brand-stylist', media: '06-media-orchestrator', analyser: '07-studio-analyser', specialist: '08-script-specialist', stockist: '09-stockist', qc: '10-qc-approver', copier: '11-reference-copier' };
+const COLOUR = { producer: '#F5C80C', narrator: '#1B8C9C', editor: '#E8412F', light: '#62BE94', stylist: '#A67BD0', media: '#F2660F', analyser: '#5DADE6', specialist: '#E8779A', stockist: '#C96F1C', qc: '#E9D9BC', copier: '#5A5A70' };
+const puff = (id, cls = '') => `<img class="puff ${cls}" src="assets/team/${FILES[id]}.webp" alt="" width="640" height="640" loading="lazy" decoding="async" draggable="false">`;
 
-/* 9:16 style previews. viewBox 180x320 */
-const T = (x, y, s, t, f = '#fff', o = '') => `<text x="${x}" y="${y}" font-size="${s}" fill="${f}" ${o}>${t}</text>`;
-const R = (x, y, w, h, f, r = 0, o = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${o}/>`;
-const mid = 'text-anchor="middle"';
-const K = '#171717';
-const man = (shirt = '#e9e6da', x = 90, y = 320, s = 1, skin = '#c98d63', hair = '#23160f') => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-74 0q0-66 50-74h48q50 8 50 74Z" fill="${shirt}"/><path d="M24-74q50 8 50 74H30Z" fill="#000" opacity=".14"/><path d="M-17-100h34v24q-17 18-34 0Z" fill="#a86f4a"/><path d="M-32-140q0-38 32-38t32 38-14 56-36 0-14-56Z" fill="${skin}"/><path d="M8-177q24 4 24 37t-14 56q-8 8-18 9 18-40 8-102Z" fill="#000" opacity=".12"/><path d="M-35-136q-8-54 36-54 44 0 34 54-6-26-22-32-26 8-42 4-4 8-6 28Z" fill="${hair}"/><path d="M-18-134h8M10-134h8" stroke="#1a1008" stroke-width="5" stroke-linecap="round"/><path d="M-9-108q9 7 18 0" stroke="#7a3f2a" stroke-width="4" fill="none" stroke-linecap="round"/></g>`;
-const pill = (y, t, c, x = 90) => { const w = t.length * 9.4 + 24; return `<g class="a-pop">${R(x - w / 2, y, w, 28, c, 14)}${T(x, y + 20, 16, t, K, mid)}</g>`; };
-const ART = {
-  avatar: c => R(0,0,180,320,'#1d1d20') + R(0,0,180,120,c,0,'opacity=".16"') + `<g class="a-float">${R(20,42,140,74,'#fff',14)}${R(34,58,30,30,c,9)}${R(74,60,70,9,K,4)}${R(74,76,48,8,'#c9c9c4',4)}${R(34,98,112,6,'#e4e4de',3)}</g><g class="a-float d2">${R(40,132,120,52,c,14)}${T(56,164,17,'Tip no. 3',K)}</g>` + pill(204,'say it simply',c) + `<g transform="translate(8 238) scale(.4)">${inner('producer')}</g>`,
-  product: c => ART.bottle(c) + pill(278,'meet the new one','#fff'),
-  bottle: c => `${R(0,0,180,320,c)}<circle cx="90" cy="140" r="104" fill="#fff" opacity=".28"/><path d="M0 238h180v82H0Z" fill="#000" opacity=".16"/><ellipse cx="90" cy="250" rx="62" ry="17" fill="#000" opacity=".25"/><path d="M34 236h112v20q-56 22-112 0Z" fill="#171717"/><ellipse cx="90" cy="236" rx="56" ry="15" fill="#333"/><g class="a-float"><rect x="72" y="76" width="36" height="22" rx="5" fill="#171717"/><path d="M56 122q0-24 24-24h20q24 0 24 24v102q0 12-12 12H68q-12 0-12-12Z" fill="#fbfaf2"/><path d="M106 98q18 4 18 24v102q0 12-12 12h-8Z" fill="#000" opacity=".13"/><rect x="56" y="142" width="68" height="54" fill="#171717"/>${T(90,170,14,'BRAND',c,mid)}<path d="M70 182h40" stroke="${c}" stroke-width="4"/></g>`,
-  cgi: c => R(0,0,180,320,'#101214') + `<path d="M0 320 90 170l90 150Z" fill="${c}" opacity=".18"/><path d="M0 0l180 60v20L0 40Z" fill="${c}" opacity=".5"/><g class="a-slide">${T(8,124,54,'HOOK',c)}</g>${T(8,176,44,'HOLD','#fff')}${T(8,226,58,'SELL',c)}<path d="M8 246h164" stroke="#fff" stroke-width="3"/>${T(8,272,15,'The 3-part method')}` ,
-  cartoon: c => R(0,0,180,320,c) + `<circle cx="90" cy="330" r="150" fill="#fff" opacity=".35"/><g class="a-pop"><path d="M24 40h132q12 0 12 12v48q0 12-12 12h-40l-16 20-4-20H24q-12 0-12-12V52q0-12 12-12Z" fill="#fff"/>${T(90,70,15,'But is it',K,mid)}${T(90,92,15,'worth it?',K,mid)}</g><g transform="translate(30 150) scale(.6)">${inner('narrator')}</g>` + R(48,280,84,24,K,12) + T(90,297,13,'Here is why','#fff',mid),
-  presenter: c => R(0,0,180,320,c) + `<circle cx="90" cy="170" r="96" fill="#fff" opacity=".25"/>` + man('#1c1c1f') + `<g class="a-float">${R(12,34,84,46,'#fff',12)}${R(22,45,24,24,K,7)}${R(54,48,32,6,K,3)}${R(54,60,22,6,'#bbb',3)}</g>` + pill(262,'watch this','#FFF21A'),
-  collage: c => R(0,0,180,320,'#efe8d6') + `<path d="M-4 66 188 34v96L-4 158Z" fill="${c}"/><g class="a-float"><path d="M26 66l74-14 14 96-80 12Z" fill="#fff"/><path d="M34 74l58-11 10 66-60 10Z" fill="#5a5a57"/><circle cx="68" cy="98" r="16" fill="#cfcbc0"/></g><path d="M86 178l84-14 6 96-82 14Z" fill="#171717"/><path d="M18 196q20-34 48-16 26-10 28 20 20 16-4 36 0 30-34 22-32 12-36-20-22-20-2-42Z" fill="${c}"/><circle cx="56" cy="212" r="13" fill="#171717"/>` + T(100,222,30,'1947','#fff') + `<path d="M14 288h152" stroke="${K}" stroke-width="3" stroke-dasharray="8 6"/>`,
-  behind: c => R(0,0,180,320,'#2a2a2e') + `<g class="a-slide">${T(90,92,64,'BIG',c,mid)}${T(90,150,58,'IDEA',c,mid)}</g>` + man('#f1efe6'),
-  glass: c => R(0,0,180,320,c) + man('#27303c') + `<g class="a-float">${R(18,40,144,58,'#fff',16,'opacity=".62"')}${R(32,54,30,30,K,9)}${R(72,58,74,8,K,4)}${R(72,74,46,7,K,4,'opacity=".5"')}</g>${R(40,250,100,34,'#fff',17,'opacity=".78"')}${T(90,272,14,'Tap to try',K,mid)}`,
-  stack: c => R(0,0,180,320,'#3a2f2a') + man('#d9d2c2') + `<g class="a-pop">${T(16,70,40,'STOP')}${T(16,108,40,'DOING',c)}${T(16,146,40,'THIS')}</g>`,
-  glow: c => R(0,0,180,320,'#12201d') + man('#2c3a37') + `<circle cx="90" cy="270" r="60" fill="${c}" opacity=".2"/>${T(90,262,18,'one word','#fff',mid)}<g class="a-pop">${T(90,296,34,'glows',c,mid)}</g>`,
-  serif: c => R(0,0,180,320,'#1a1a1c') + `<g font-family="Georgia,serif" font-weight="400">${T(90,150,46,'Quiet',c,mid)}${T(90,196,46,'luxury',c,mid)}</g><path d="M40 220h100M40 96h100" stroke="${c}"/>${R(14,14,152,292,'none',4,`stroke="${c}" stroke-opacity=".5"`)}`,
-  spot: c => R(0,0,180,320,'#0c0c0d') + `<path d="M70 0h40l70 320H0Z" fill="${c}" opacity=".2"/><ellipse cx="90" cy="290" rx="80" ry="18" fill="${c}" opacity=".35"/><g class="a-pop">${T(90,150,38,'Wait',c,mid)}${T(90,188,38,'for it','#fff',mid)}</g>`,
-  split: c => R(0,0,180,160,'#fbfaf2') + `<path class="a-draw" d="M22 122l34-44 28 22 44-58 24 18" stroke="${K}" stroke-width="6" fill="none"/><circle cx="128" cy="42" r="15" fill="none" stroke="#F0503C" stroke-width="5"/>` + R(0,160,180,160,c) + `<svg x="0" y="160" width="180" height="160" viewBox="0 160 180 160">${man('#1c1c1f',90,330,.8)}</svg>` + pill(146,'left vs right','#FFF21A'),
-  list: c => R(0,0,180,320,'#26232e') + [0,1,2].map(i => `<g class="a-pop d${i + 1}">${R(16,48 + i * 68,148,54,i ? '#3a3645' : c,14)}${T(30,85 + i * 68,28,i + 1,i ? c : K)}${R(60,66 + i * 68,84,8,i ? '#fff' : K,4)}${R(60,81 + i * 68,54,7,i ? '#8d879c' : K,4,'opacity=".6"')}</g>`).join('') + pill(268,'number one',c),
-  pop: c => R(0,0,180,320,'#0c0c0d') + R(24,70,132,190,c,16) + `<svg x="24" y="20" width="132" height="240" viewBox="24 20 132 240">${man('#f1efe6',90,264,.98)}</svg>` + T(90,296,20,'Out of frame','#fff',mid),
-  react: c => R(0,0,180,150,c) + `<path d="M0 150l54-64 34 34 40-52 52 60v22Z" fill="#000" opacity=".25"/><circle cx="90" cy="74" r="22" fill="#fff"/><path d="M83 62l20 12-20 12Z" fill="${K}"/>` + R(0,150,180,170,'#2a2a2e') + `<svg x="0" y="150" width="180" height="170" viewBox="0 150 180 170">${man('#F0803C',90,330,.86)}</svg>`,
-  board: c => R(0,0,180,320,'#d8d2c0') + R(18,30,144,160,K,10) + `<path class="a-draw" d="M36 160V60M36 160h108M52 140l28-30 22 14 34-48" stroke="${c}" stroke-width="5" fill="none"/>` + `<svg x="0" y="190" width="180" height="130" viewBox="0 190 180 130">${man('#1f4f8a',120,336,.8)}</svg>`,
-  wide: c => R(0,0,180,320,'#1b1b1d') + R(10,30,160,90,c,8) + `<svg x="10" y="30" width="160" height="90" viewBox="0 120 180 101">${man('#27272a',90,290,.86)}</svg><path d="M90 130v26M82 148l8 9 8-9" stroke="#fff" stroke-width="4" fill="none"/>` + [0,1,2].map(i => R(16 + i * 52,170,44,78,i === 1 ? c : '#3a3a3d',7)).join('') + `<g class="a-scan">${R(10,264,3,34,'#fff')}</g>` + [24,40,18,30,34].reduce((s, w, i, a) => s + R(12 + a.slice(0, i).reduce((x, y) => x + y + 3, 0),268,w,26,i % 2 ? '#55555a' : c,4), ''),
-  saas: c => R(0,0,180,320,c) + `<g class="a-float">${R(14,70,152,160,'#fff',12)}${R(14,70,152,24,K,12)}${R(14,84,152,10,K)}<circle cx="28" cy="82" r="4" fill="#F0503C"/><circle cx="40" cy="82" r="4" fill="#FFF21A"/>${R(24,104,34,116,'#eeeee8',6)}${R(66,104,90,40,c,6)}${[30,52,40,64].map((h, i) => R(68 + i * 23,220 - h,16,h,i === 3 ? K : '#cfcfc8',3)).join('')}</g>` + pill(256,'see it work','#fff'),
-  land: c => R(0,0,180,320,c) + `<circle cx="124" cy="92" r="30" fill="#fff" opacity=".85"/><path d="M0 190 50 130l36 36 42-54 52 66v142H0Z" fill="#2c2540" opacity=".5"/><path d="M0 236q50-38 92-10t88-16v110H0Z" fill="#1d1930" opacity=".75"/><path d="M0 280q60-26 180 0v40H0Z" fill="#0e0c18"/>` + T(90,60,17,'somewhere quiet','#fff',mid),
-  news: c => R(0,0,180,320,'#f3f0e6') + R(0,0,180,54,c) + T(14,36,24,'NEW TODAY') + R(14,70,152,96,'#1f1f22',6) + `<path d="M14 166l46-50 30 28 30-40 46 52v10Z" fill="${c}"/>` + [186,202,218,234].map((y, i) => R(14,y,i === 3 ? 90 : 152,8,'#c5c0b0',3)).join('') + `<g class="a-pop">${R(0,266,180,34,K)}${T(14,289,15,'Feature update')}</g>`,
-  podcast: c => R(0,0,180,160,'#2b2430') + R(0,160,180,160,'#1f2b2a') + `<svg width="180" height="160" viewBox="0 0 180 160">${man(c,90,176,.86)}</svg><svg y="160" width="180" height="160" viewBox="0 0 180 160">${man('#F27F9B',90,176,.86,'#8d5a3b')}</svg><g fill="#111" stroke="#888" stroke-width="2"><rect x="30" y="96" width="18" height="34" rx="9"/><rect x="132" y="256" width="18" height="34" rx="9"/></g>` + pill(146,'and then he said',c),
-  ref: c => R(0,0,180,320,'#1d1d20') + `<g opacity=".95">${R(14,40,72,128,'#8a8a8f',10)}${R(22,60,56,16,'#fff',5)}<circle cx="50" cy="112" r="17" fill="#c7c7cc"/>${R(28,140,44,10,'#fff',5)}</g><g class="a-float">${R(94,96,72,128,c,10)}${R(102,116,56,16,K,5)}<circle cx="130" cy="168" r="17" fill="#fff"/>${R(108,196,44,10,K,5)}</g><path d="M50 184v46q0 14 14 14h52M106 234l12 10-12 10" stroke="#FFF21A" stroke-width="5" fill="none"/>${T(90,292,16,'same style, your content','#fff',mid + ' textLength="152"')}`,
-  raw: c => R(0,0,180,320,'#1d1d20') + `<svg x="20" y="30" width="140" height="150" viewBox="0 120 180 193">${R(0,120,180,193,'#55606b')}${man('#e9e6da',90,330,.96)}</svg>${T(20,206,13,'Raw, with gaps','#b5b5ad')}` + [[20,30],[62,22],[96,14],[122,38]].map(([x, w]) => R(x,214,w,20,'#77777c',4)).join('') + T(20,258,13,'Edited',c) + [[20,30],[52,22],[76,14],[92,38]].map(([x, w], i) => `<g class="a-pop d${i}">${R(x,266,w,24,c,4)}</g>`).join('')
+/* One still or one looping clip. Clips load only when they are about to play. */
+const still = n => `assets/work/c-${n}.webp`;
+const shot = (n, cls = '') => `<img class="sh ${cls}" src="${still(n)}" alt="" loading="lazy" decoding="async" draggable="false">`;
+const clip = n => `<video muted loop playsinline preload="none" poster="${still(n)}" data-clip="assets/work/c-${n}.mp4" aria-hidden="true" tabindex="-1"></video>`;
+
+const TALENT = ['narrator', 'media', 'stylist', 'light', 'specialist', 'analyser', 'editor', 'producer', 'qc', 'stockist'];
+const SHOTS = ['mango', 'pop', 'pineapple', 'strawberry', 'orange', 'guava', 'trio', 'blueberry', 'range'];
+const words = (...w) => `<span class="wds">${w.map((x, i) => `<b style="--i:${i}">${x}</b>`).join('')}</span>`;
+const set = (c, dark) => `<i class="set${dark ? ' dk' : ''}"></i>`;
+
+/* k = running number, so neighbouring tiles use different talent and footage */
+const LOOK = {
+  avatar: (t, s) => shot(s) + `<span class="corner">${t}</span>` + words('word', 'by', 'word'),
+  product: (t, s) => shot(s, 'zoom') + `<span class="pillcap">Meet the new one</span>`,
+  cgi: (t, s) => `<i class="set dk grid"></i><b class="mega">MOVE<br>MOVE<br>MOVE</b><span class="float3d">${shot(s)}</span>`,
+  cartoon: t => set() + `<span class="say">But is it worth it?</span>` + t,
+  presenter: t => set() + t + `<span class="lower"><b>Your presenter</b>AI narrator</span>`,
+  collage: (t, s) => `<i class="paper"></i><span class="cutA">${shot(s)}</span><span class="cutB">${shot(s)}</span><span class="stick">${t}</span><i class="tape"></i>`,
+  behind: t => set() + `<b class="mega solid">BIG<br>IDEA</b>` + t,
+  glass: t => set() + t + `<span class="gl g1"><b>Reach</b><i></i><i></i></span><span class="gl g2"><b>Saved</b><i></i></span>`,
+  stack: t => set() + t + words('say', 'less', 'show', 'more'),
+  glow: t => set(0, 1) + t + `<b class="glow">keyword</b>`,
+  serif: (t, s) => shot(s, 'dim') + `<b class="serif">The<br>classic</b>`,
+  spot: t => `<i class="set dk"></i><i class="cone"></i>` + t + `<b class="under">Watch this.</b>`,
+  split: t => `<span class="half paperb"><svg viewBox="0 0 100 80"><path d="M10 66H92M10 66V10M16 58 38 40l16 8 32-34"/></svg></span><span class="half bot">${set()}${t}</span>`,
+  list: t => set() + t + `<span class="ol"><b>1<em>Hook</em></b><b>2<em>Proof</em></b><b>3<em>Ask</em></b></span>`,
+  pop: (t, s) => `<i class="set dk"></i><span class="frame">${shot(s)}</span>` + t,
+  react: (t, s) => `<span class="half">${shot(s)}</span><span class="half bot">${set()}${t}</span>`,
+  board: (t, s) => `<i class="cork"></i><span class="pin p1">${shot(s)}</span><span class="pin p2">${t}</span>`,
+  wide: (t, s) => shot(s, 'blur') + `<span class="wide">${shot(s)}</span><span class="cap2">16:9 to 9:16</span>`,
+  saas: (t, s) => set() + `<span class="ui"><i></i><i></i><i></i><em></em><em></em><em></em></span><span class="uic">${shot(s)}</span>`,
+  land: (t, s) => shot(s, 'zoom') + `<i class="bars"></i>`,
+  news: (t, s) => shot(s) + `<span class="news"><b>JUST IN</b>New feature, explained</span>`,
+  podcast: () => `<span class="half">${`<i class="set" style="--c:#6b5a86"></i>`}${puff('narrator', 'tal')}</span><span class="half bot"><i class="set" style="--c:#3f7a6c"></i>${puff('media', 'tal')}</span><span class="mic"><i></i><i></i><i></i><i></i><i></i></span>`,
+  ref: (t, s) => `<i class="set dk"></i><span class="dup a">${shot('orange')}</span><span class="dup b">${shot('mango')}</span><b class="to">same style, your product</b>`,
+  raw: (t, s) => shot(s) + `<span class="flat">${shot(s)}</span><i class="wipe"></i><span class="cap2">raw to finished</span>`
 };
-const art = (k, c) => `<svg class="art" viewBox="0 0 180 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${(ART[k] || ART.cgi)(c)}</svg>`;
+let k = 0;
+const art = (kind, c, n) => { const i = n ?? k++; return `<span class="art k-${kind}" style="--c:${c}" aria-hidden="true">${LOOK[kind](puff(TALENT[i % 10], 'tal'), SHOTS[(i * 2 + (i / 9 | 0)) % 9])}</span>`; };
+const seedArt = (list, from) => list.forEach((s, i) => s.n = from + i);

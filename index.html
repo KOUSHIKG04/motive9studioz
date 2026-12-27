@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#FFF21A">
 <meta property="og:title" content="Studio Master by Motive9 — AI Video Studio Team">
 <meta property="og:description" content="An 11-member AI video studio for your brand. Script, style, visuals, voice, music, captions, lighting, brand theme and QC.">
+<meta property="og:image" content="assets/team/lineup-1.webp">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/logo/m9-black.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,7 +20,7 @@
 <a class="skip" href="#what">Skip to content</a>
 <header id="top-bar">
   <a class="brand" href="#top" aria-label="Studio Master by Motive9, home"><span class="m9"></span><b>Studio Master</b></a>
-  <nav id="nav" aria-label="Main"><a href="#what">What it is</a><a href="#team">Team</a><a href="#styles">Styles</a><a href="#how">How it works</a><a href="#workflows">Workflows</a><a href="#faq">FAQ</a></nav>
+  <nav id="nav" aria-label="Main"><a href="#work">Films</a><a href="#team">Team</a><a href="#styles">Styles</a><a href="#how">How it works</a><a href="#workflows">Workflows</a><a href="#faq">FAQ</a></nav>
   <a class="btn dark" href="#contact" data-track="cta_nav">Start a video</a>
   <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
 </header>
@@ -41,14 +42,19 @@
   <ul class="trust"><li>38+ styles</li><li>Brand-locked colours</li><li>92/100 QC gate</li><li>HD delivery pack</li></ul>
 </section>
 
-<section class="lit" aria-label="How the team works together"><div class="litpin"><p id="lit"></p></div></section>
+<section class="lit" aria-label="How the team works together"><div class="litpin"><p id="lit"></p><div id="fly" aria-hidden="true"></div></div></section>
+
+<section id="work" class="wrap work">
+  <div class="head"><p class="host" data-p="light">Films</p><h2>Product films <span>with real splash.</span></h2></div>
+  <div class="films"></div>
+</section>
 
 <section id="what" class="wrap">
   <div class="head left"><p class="host" data-p="analyser">What it is</p>
     <h2>Good video needs a full team. <span>Most brands can’t hire one.</span></h2></div>
   <div class="versus">
     <div class="old"><h3>The usual way</h3><ul><li>Writer, editor, motion, sound, colour and QC cost more than a small brand can carry.</li><li>One-prompt AI tools give flat, templated video with wrong logos and bad captions.</li><li>Freelance edits look different every time, and revisions eat the week.</li></ul></div>
-    <div class="new"><h3>Studio Master</h3><p>Motive9’s in-house production system. Eleven specialist agents, each with one job and strict rules, make your video from brief to delivery. Nothing ships below 92/100.</p><div class="row6"></div></div>
+    <div class="new"><h3>Studio Master</h3><p>Motive9’s in-house production system. Eleven specialist agents, each with one job and strict rules, make your video from brief to delivery. Nothing ships below 92/100.</p><img class="lineup" src="assets/team/lineup-1.webp" alt="Six of the studio characters standing in a row" width="1536" height="1024" loading="lazy"></div>
   </div>
   <ul class="values"></ul>
 </section>
@@ -57,6 +63,18 @@
   <div class="head"><p class="host" data-p="producer">Meet the team</p><h2>Eleven specialists. <span>One studio.</span></h2><p>Tap a character to see what goes in and what comes out.</p></div>
   <div class="crew"></div>
 </div></section>
+
+<section id="desk" class="desk" aria-label="A film on the editing desk"><div class="deskin">
+  <div class="head"><p class="host" data-p="editor">On the desk</p><h2>One brief in. <span>Watch it come together.</span></h2></div>
+  <div class="console">
+    <div class="chat"><p class="bub" id="ask"></p><ul id="jobs"></ul></div>
+    <button class="screenv" id="deskplay" aria-label="Pause or play the film"><video id="deskv" muted loop playsinline preload="none" poster="assets/work/c-pop.webp"></video><i></i></button>
+    <div class="facts"><h3>Read from this film</h3><dl id="facts"></dl><div class="sws" id="sws"></div></div>
+    <div class="tl" id="tl"><b>Shots</b><div class="lane shots"></div><b>Captions</b><div class="lane caps2"></div><b>Sound</b><div class="lane snd"></div><i id="ph"></i></div>
+  </div>
+</div></section>
+
+<div class="ticker" aria-hidden="true"><div></div></div>
 
 <section id="styles" class="wrap">
   <div class="head left"><p class="host" data-p="stockist">Styles</p><h2>Six house styles. <span><span style="white-space:nowrap">Thirty-two</span> more in the library.</span></h2></div>
@@ -72,7 +90,7 @@
 
 <section id="how" class="how"><div class="howpin"><div class="stage">
   <div class="steps"><p class="host" data-p="editor">How it works</p><h2>You send an idea. <span>You post a video.</span></h2><ol id="steps"></ol></div>
-  <div class="phonebox"><div class="phone"><div id="screen"></div></div><div class="guide" id="guide"></div></div>
+  <div class="phonebox"><div class="peek gl1"></div><div class="peek gl2"></div><div class="phone"><div id="screen"></div></div><div class="guide" id="guide"></div></div>
 </div></div></section>
 
 <section class="wrap rules"><div class="head left"><p class="host" data-p="qc">Our studio rules</p><h2>Six things <span>we won’t bend on.</span></h2></div><ul id="rules"></ul></section>
@@ -87,7 +105,7 @@
 
 <section id="faq" class="wrap faq"><div class="head left"><p class="host" data-p="narrator">Questions</p><h2>Good to know <span>before you start.</span></h2></div><div id="qa"></div></section>
 
-<section class="wrap soon"><div data-p="light"></div><p><b>Studio Master skill package.</b> A version for Claude and AI creators may come later. It is not on sale yet.</p></section>
+<section class="panelwrap soon"><div class="pack" id="pack"><img src="assets/pack/pack-1.webp" alt="Studio Master skill pack, a yellow quilted case with the M9 logo" width="1024" height="1024" loading="lazy"><div><h2>Studio Master <span>skill pack.</span></h2><p>A version for Claude and AI creators may come later. It is not on sale yet.</p></div></div></section>
 
 <section id="contact" class="contact"><div class="panel form">
   <div class="pitch"><div class="big" data-p="producer"></div><h2>Tell the Producer <span>your idea.</span></h2><p>Fill in what you know. It opens in WhatsApp as a ready-written brief, and you press send.</p>
@@ -111,6 +129,7 @@
 <footer><div class="fl"><span class="m9"></span><p>Studio Master by Motive9<br>Made in Karnataka, India. Serving Bengaluru and overseas.</p></div>
 <nav aria-label="Footer"><a href="#team">Team</a><a href="#styles">Styles</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="https://www.instagram.com/motive_9_/">Instagram</a><a href="https://motive9media.vercel.app">Motive9</a></nav>
 <div class="line"></div><p class="copy">© 2026 Motive9. All rights reserved.</p></footer>
-<script src="js/data.js"></script><script src="js/art.js"></script><script src="js/main.js"></script>
+<dialog id="player" aria-label="Film player"><video controls playsinline preload="none"></video><button id="shut">Close</button></dialog>
+<script src="js/data.js"></script><script src="js/art.js"></script><script src="js/main.js"></script><script src="js/motion.js"></script>
 </body>
 </html>

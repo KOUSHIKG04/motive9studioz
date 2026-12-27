@@ -44,11 +44,11 @@ const WORKFLOWS = [
   { name:'Raw Video Editor', agent:'editor', art:'raw', c:'#F0503C', line:'Polish my raw footage', text:'Send raw footage. We remove silences, add jump cuts, captions and B-roll, and restructure it hook-first in any on-camera style. Podcast clipping and long-video-to-Reels too.' },
   { name:'UGC / Product Ad', agent:'stockist', art:'product', c:'#B9A3F0', line:'Sell my product', text:'Send a script and a product. You get a UGC-style ad, a CGI product hero, a UI or app demo, and a comment-keyword CTA.' }
 ];
-// Tools shown in the tabs: tab name, host character, then [icon file in assets/tools, name, what it does]
+// Tools shown in the tabs: tab name, host character, then [icon file in assets/tools, name, what it does]. No icon = the name is set large
 const TOOLS = [
   ['Video', 'stockist', [['higgsfield','Higgsfield','Cinematic shots and camera moves'], ['google','Google Flow','Scenes and connected clips'], ['muse','Muse','Video clips from a prompt'], ['midjourney','Midjourney','Look frames and visual style']]],
   ['LLM brain', 'producer', [['claude','Claude','The brain behind the team: planning, scripts and checks']]],
-  ['Editing', 'editor', [['vn','VN','Quick cuts for Reels'], ['premiere','Premiere Pro','Full timeline edits'], ['davinci','DaVinci Resolve','Colour grade and finish']]],
+  ['Editing', 'editor', [['','VN','Quick cuts for Reels'], ['premiere','Premiere Pro','Full timeline edits'], ['davinci','DaVinci Resolve','Colour grade and finish']]],
   ['Voice and sound', 'media', [['elevenlabs','ElevenLabs','Voiceover and sound'], ['openai','Whisper','Speech to text for timed captions']]]
 ];
 const STEPS = [

@@ -302,30 +302,6 @@ const DRAWINGS: Record<ArtKind, (ingredients: Ingredients) => ReactNode> = {
       <b className="to">same style, your product</b>
     </>
   ),
-  zip: () => (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img className="sh" src="/assets/pack/pack-2.webp" alt="" loading="lazy" />
-  ),
-  path: () => (
-    <>
-      <Backdrop dark className="grid" />
-      <b className="folder">
-        .claude
-        <br />
-        \skills\
-      </b>
-      <span className="pillcap">unzip here</span>
-    </>
-  ),
-  ask: () => (
-    <>
-      <Backdrop />
-      <span className="say">Use dark-spotlight-text style. Here is my clip.</span>
-      <span className="lower">
-        <b>Cut list first</b>Approve it, then render
-      </span>
-    </>
-  ),
   raw: ({ clip }) => (
     <>
       <Still clip={clip} />

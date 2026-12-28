@@ -13,24 +13,16 @@
 }
 
 .fl3 .top {
-  height: 330px;
+  height: 452px;
   background: var(--c);
   position: relative;
   overflow: hidden;
 }
 
-.fl3 .top .art {
+.fl3 .top .puff {
   position: absolute;
-  width: 168px;
-  left: 24px;
-  top: 16px;
-  border-radius: 24px;
-}
-
-.fl3 .top .puff:not(.tal) {
-  position: absolute;
-  width: 230px;
-  right: -26px;
+  width: 200px;
+  right: -34px;
   bottom: -14px;
   z-index: 2;
   filter: drop-shadow(0 14px 12px rgba(0, 0, 0, 0.35));
@@ -102,6 +94,12 @@
   .fl3:last-child {
     grid-column: 1/-1;
   }
+  .fl3:last-child .mock {
+    left: calc(50% - 150px);
+  }
+  .fl3:last-child .top .puff {
+    right: calc(50% - 230px);
+  }
 }
 
 @media (max-width: 899px) {
@@ -122,13 +120,11 @@
     border-radius: 30px;
   }
   .fl3 .top {
-    height: 270px;
+    height: 420px;
   }
-  .fl3 .top .art {
-    width: 138px;
-  }
-  .fl3 .top .puff:not(.tal) {
-    width: 190px;
+  .fl3 .top .puff {
+    width: 164px;
+    right: -36px;
   }
   .fl3 > div:last-child {
     padding: 22px;

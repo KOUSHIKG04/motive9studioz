@@ -1,9 +1,10 @@
 import { Character } from '@/components/character';
 import { Reveal } from '@/components/motion/reveal';
-import { StyleArt } from '@/components/style-art/style-art';
 import { Host, SectionHeading } from '@/components/ui/section-heading';
+import { PackScreen } from './pack-screen';
 import { NEEDS, PACK_STEPS } from './packs';
 import './workflows.css';
+import './pack-screen.css';
 
 export function Workflows() {
   return (
@@ -23,7 +24,7 @@ export function Workflows() {
             style={{ '--c': step.colour }}
           >
             <div className="top">
-              <StyleArt preview={step} />
+              <PackScreen step={step.name} />
               <Character id={step.job} />
             </div>
             <div>

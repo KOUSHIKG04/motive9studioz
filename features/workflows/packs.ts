@@ -1,33 +1,29 @@
 import type { JobId } from '@/lib/content/jobs';
-import type { StylePreview } from '@/lib/content/styles';
 
-type PackStep = StylePreview & { job: JobId; text: string };
+type PackStep = { name: string; job: JobId; colour: string; text: string };
 
-/** How a skill pack works, from the ZIP to the first edit. */
+/** The pack used as the example on all three phones. */
+export const EXAMPLE_SKILL = 'studio-master-faceless';
+
+/** How a skill pack works. Each step has a phone screen under the same name in pack-screen.tsx. */
 export const PACK_STEPS: PackStep[] = [
   {
-    name: 'What’s in the ZIP',
+    name: 'Open the ZIP',
     job: 'direction',
-    art: 'zip',
     colour: '#7FD6C2',
-    seed: 0,
     text: 'One ZIP per division: the skill for Claude, its styles and templates, the six job guides for that division, and a user guide.',
   },
   {
-    name: 'Install it once',
+    name: 'Add it to Claude once',
     job: 'pacing',
-    art: 'path',
     colour: '#B9A3F0',
-    seed: 1,
     text: 'Upload the ZIP as a skill in Claude. For Claude Code on Windows, unzip it into %USERPROFILE%\\.claude\\skills\\ instead.',
   },
   {
-    name: 'Name a style and send a clip',
+    name: 'Call the skill and send your script',
     job: 'captions',
-    art: 'ask',
     colour: '#6EC1F5',
-    seed: 2,
-    text: '“Use studio-master-talking-head, dark-spotlight-text style. Here is my clip. Check the shot and lighting first, show me the cut list before rendering.”',
+    text: 'Type the skill name, say what you want and paste your script. You approve the plan before Claude renders the video.',
   },
 ];
 

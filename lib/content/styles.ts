@@ -25,13 +25,7 @@ export type ArtKind =
   | 'news'
   | 'podcast'
   | 'ref'
-  | 'raw'
-  | 'zip'
-  | 'path'
-  | 'ask'
-  | 'zip'
-  | 'path'
-  | 'ask';
+  | 'raw';
 
 export type StylePreview = {
   name: string;

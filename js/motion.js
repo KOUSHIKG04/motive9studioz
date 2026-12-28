@@ -7,7 +7,7 @@ const ease = t => t < .5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
 
 /* 1. The team walks on, then each one flies into its place in the sentence */
 const lit = $('.lit'), pin = $('.litpin'), spans = $$('#lit>span'), slots = spans.filter(s => s.classList.contains('in')), fly = $('#fly');
-const ids = ['producer', 'narrator', 'editor', 'light', 'stylist', 'media', 'qc'];
+const ids = ['direction', 'shot', 'pacing', 'captions', 'sound', 'check'];
 if (calm) spans.forEach(s => s.style.setProperty('--o', 1));
 else {
   slots.forEach(s => s.innerHTML = '');
@@ -21,7 +21,7 @@ else {
     const T = $('#lit').getBoundingClientRect(), gap = narrow ? 56 : 72;
     lit.style.marginTop = -Math.max(0, T.top - P.top - gap) + 'px'; lit.style.marginBottom = -Math.max(0, P.bottom - T.bottom - gap) + 'px';
     geo = slots.map((s, i) => {
-      const r = s.getBoundingClientRect(), row = narrow ? i % 2 : 0, n = narrow ? (row ? 3 : 4) : 7, col = narrow ? i >> 1 : i;
+      const r = s.getBoundingClientRect(), row = narrow ? i % 2 : 0, n = narrow ? 3 : 6, col = narrow ? i >> 1 : i;
       return { x0: (col + .5) * W / n - big / 2, y0: H - big * (narrow ? (row ? 1.62 : .98) : 1.06) , x1: r.left - P.left + r.width / 2 - big / 2, y1: r.top - P.top + r.height / 2 - big / 2, s: r.width * 1.12 / big };
     });
     draw();
@@ -76,7 +76,7 @@ const seek = e => { const r = $('.lane').getBoundingClientRect(); if (dv.readySt
 let scrub = false; tl.addEventListener('pointerdown', e => { scrub = true; seek(e); }); addEventListener('pointermove', e => { if (scrub) seek(e); }); ['pointerup', 'pointercancel'].forEach(x => addEventListener(x, () => scrub = false));
 
 /* 4. Style ticker leans with scroll speed */
-const strip = LIBRARY.slice(0, 14).map((l, i) => `<span>${l.name}</span>${puff(AGENTS[i % 11].id)}`).join(''), tick = $('.ticker>div'); tick.innerHTML = strip + strip;
+const strip = DIVISIONS.map((l, i) => `<span>${l.name}</span>${puff(JOBS[i % 6].id)}`).join(''), tick = $('.ticker>div'); tick.innerHTML = strip.repeat(2);
 if (!calm) { let x = 0, last = scrollY, sp = 0, on = false; const run = () => { if (!on) return; sp = mix(sp, scrollY - last, .12); last = scrollY; x = (x + 1.1 + Math.abs(sp) * .5) % (tick.scrollWidth / 2); tick.style.transform = `translateX(${-x}px) skewX(${clamp(-sp * .35, -14, 14)}deg)`; requestAnimationFrame(run); }; new IntersectionObserver(([e]) => { const was = on; on = e.isIntersecting; if (on && !was) { last = scrollY; run(); } }).observe($('.ticker')); }
 
 /* 5. Headings rise word by word, blocks settle into place */

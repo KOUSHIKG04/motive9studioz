@@ -6,98 +6,115 @@ const CONFIG = {
 };
 const M9 = 'M120 111Q122 104 131 108L537 543L945 108Q954 104 956 114V1012H849V370L548 692Q537 704 526 692L225 370V1012H120ZM1108 1012V905H1440C1556 905 1611 850 1611 708H1360C1172 708 1094 630 1094 442C1094 254 1172 176 1360 176H1452C1640 176 1717 254 1717 442V680C1717 920 1650 1012 1440 1012ZM1360 281C1240 281 1198 322 1198 442C1198 560 1240 601 1360 601H1610V442C1610 322 1570 281 1452 281Z';
 
-/* Character renders: assets/team. File names per character are listed at the top of js/art.js. */
-const AGENTS = [
-  { id:'producer',   name:'Producer',           role:'Runs intake, brand profile, budget and delivery.', in:'Client brief, logo, colours, deadline', out:'Production plan, brand profile, delivery pack' },
-  { id:'narrator',   name:'Script Narrator',    role:'Writes fact-checked scripts, hooks and CTAs.', in:'Topic, resources, style choice', out:'Final script with a fact and source log' },
-  { id:'editor',     name:'Editor',             role:'Cuts seamlessly per style: jump cuts and B-roll.', in:'Footage, assets, shot plan, script', out:'Edited timeline and render' },
-  { id:'light',      name:'Light Boy',          role:'Lights and grades, matching subject to scene.', in:'Scenes, reference frames', out:'Lit, graded final frames' },
-  { id:'stylist',    name:'Brand Stylist',      role:'Swaps in your colours and checks contrast.', in:'Logo, colours, fonts', out:'Themed video and saved brand profile' },
-  { id:'media',      name:'Media Orchestrator', role:'Handles voice, music, SFX and silence control.', in:'Script, mood, voice choice', out:'Mixed audio with gap-free dialogue' },
-  { id:'analyser',   name:'Studio Analyser',    role:'Reads frames and style before production.', in:'Reference video, brief', out:'Shot plan and style parameters' },
-  { id:'specialist', name:'Script Specialist',  role:'Checks spelling, caption timing and safe zones.', in:'Script, render', out:'Checked captions and text' },
-  { id:'stockist',   name:'Stockist',           role:'Supplies motion graphics, visuals and licensed stock.', in:'Shot plan, uploaded assets', out:'Asset pack for every scene' },
-  { id:'qc',         name:'QC Approver',        role:'Checks frame by frame and holds the 92/100 gate.', in:'Render, brief, brand profile', out:'QC report and approved final' },
-  { id:'copier',     name:'Reference Copier',   role:'Decodes a reference and rebuilds its style with your content.', in:'Reference link or video, your assets', out:'Similarity-scored recreation' }
+/* Character renders: assets/team. Each character stands for one of the six jobs in every video. */
+const JOBS = [
+  { id:'direction', name:'Direction & Script',            role:'Sets the hook, the words and the call to action.', does:'Decides the point of the video, the first seconds, the exact words and the call to action.', note:'If you send a script, it stays word for word.' },
+  { id:'shot',      name:'Shot, Lighting & Composition',  role:'Checks framing and light before we edit.', does:'Checks framing, headroom, camera angle and light before any editing.', note:'A bad shot is fixed or flagged early.' },
+  { id:'pacing',    name:'Pacing & Edit',                 role:'Cuts dead air and keeps the story moving.', does:'Cuts weak takes, orders the story, places jump cuts and B-roll.', note:'The best takes stay in.' },
+  { id:'captions',  name:'Captions, Graphics & Motion',   role:'Makes it readable on mute.', does:'Word-timed captions, titles and graphics that land on the spoken word.', note:'Your brand colours are applied.' },
+  { id:'sound',     name:'Sound',                         role:'Voice first, with music kept under it.', does:'Matches the music, keeps it under the voice and puts effects on key beats.', note:'Clean loudness for posting.' },
+  { id:'check',     name:'Final Check',                   role:'Watches the finished file frame by frame.', does:'Checks spelling, logo, safe zones, audio and frozen frames.', note:'Nothing ships with a known defect.' }
 ];
 
-const HOUSE = [
-  { name:'Avatar Kinetic', art:'avatar', c:'#FFF21A', text:'Faceless explainer with a corner avatar, pop-in UI cards and word-by-word pill captions.', best:'Agency and business tips, service explainers' },
-  { name:'Realistic Live Visual', art:'product', c:'#F0803C', text:'A photoreal or 3D hero visual in every scene, with kinetic captions.', best:'Premium product and service explainers' },
-  { name:'FXJ Kinetic CGI', art:'cgi', c:'#7FD6C2', text:'Cinematic motion-design world with huge kinetic type, named-method teaching and a keyword CTA.', best:'Educational and framework content' },
-  { name:'AI Explainer System', art:'cartoon', c:'#6EC1F5', text:'Cartoon-avatar animated explainer with an objection-handling sales demo.', best:'Uniform series, sales content' },
-  { name:'NOT REAL Presenter', art:'presenter', c:'#B9A3F0', text:'Realistic AI narrator with studio graphics and a mock app UI. Tool availability confirmed at intake.', best:'AI presenter explainers' },
-  { name:'Vox Collage', art:'collage', c:'#F27F9B', text:'Cut-out paper and photo layers with a 3D camera fly-through.', best:'Story, history and documentary topics' }
+/* The nine divisions and their style menus. Style names are menu items from the user guide: do not rename them.
+   The id is also a shareable link, for example /#talking-head. Each style is [name, preview type in js/art.js, colour]. */
+const HIDDEN = /^YouTube/; // styles kept here but not shown. Set to /^$/ to bring the YouTube styles back
+const DIVISIONS = [
+  { id:'raw-footage-editor', name:'Raw Footage Editor', art:'raw', c:'#F0503C', line:'Raw or long footage, cut into something people finish.',
+    who:'Creators, podcasters and anyone with raw or long footage.', give:'Raw or long footage', get:'Tight vertical clips and Reels, or a finished wide edit', note:'Raw-to-Retention is the default style.',
+    styles:[['Raw-to-Retention','raw','#F0503C'],['Long Video to Reels','wide','#FFF21A'],['Podcast Clip Styles','podcast','#FFF21A'],['YouTube Full Edit','wide','#FFF21A'],['YouTube B-Roll Edit','land','#7FD6C2'],['YouTube Hook Intro','spot','#F0503C'],['YouTube Simple Cuts','wide','#6EC1F5'],['YouTube Split Captions','split','#F27F9B']] },
+  { id:'faceless', name:'Faceless', art:'cgi', c:'#7FD6C2', line:'A full explainer without you on camera.',
+    who:'Brands and creators who don’t want to be on camera.', give:'Topic or script, plus assets and logo', get:'A faceless explainer Reel with voiceover, visuals and captions', note:'Send only a topic if that is all you have.',
+    styles:[['Realistic Live-Visual','product','#F0803C'],['FXJ Kinetic CGI/Typography','cgi','#7FD6C2'],['Vox Collage','collage','#F27F9B'],['Clean Grey Explainer','saas','#C9CCD2'],['Dreamy Landscape Explainer','land','#B9A3F0'],['Faceless B-Roll Reel','land','#F0803C'],['Feature News Reel','news','#F0503C'],['Museum Poster Reel','serif','#F0C46C'],['Narrated Motion Graphics','cgi','#FFF21A'],['Paper Cutout Explainer','collage','#F4F1E4'],['Kinetic Typography','stack','#6EC1F5'],['Realistic Card Explainer','avatar','#F0803C']] },
+  { id:'not-real-ai-clone', name:'NOT REAL / AI Clone', art:'presenter', c:'#B9A3F0', line:'An AI presenter version of you.',
+    who:'Founders and creators who want an AI presenter of themselves.', give:'Presenter photos, a voice note and a script, with consent', get:'A realistic AI presenter video with synced graphics', note:'The AI is disclosed in the hook. Tools and credits are confirmed first.',
+    styles:[['NOT REAL AI Studio Presenter','presenter','#B9A3F0'],['Clone Speech-Synced Graphics','glass','#6EC1F5'],['AI Clone Presenter Builder','list','#7FD6C2'],['Clone Presenter','presenter','#F27F9B']] },
+  { id:'cgi-commercial', name:'CGI Commercial', art:'product', c:'#F0803C', line:'Your product as the hero of a CGI ad.',
+    who:'Product brands and shops launching a product.', give:'Product photos and the exact label artwork', get:'A hyper-real CGI product hero video or ad', note:'Your label is composited as supplied, never redrawn.',
+    styles:[['Hero Product CGI Commercial','product','#F0803C'],['Blender-Style 3D Hero System','cgi','#FFF21A'],['Product UI Ad','saas','#6EC1F5']] },
+  { id:'ugc', name:'UGC', art:'react', c:'#F27F9B', line:'Creator-style ads for your product.',
+    who:'Brands that need ad-style creator content.', give:'Presenter and product photos', get:'A UGC-style ad, real or AI-cast, with hook variants', note:'Real photos first.',
+    styles:[['Real-Footage UGC Edit','react','#F27F9B'],['AI-Cast UGC A: Talking Selfie','behind','#6EC1F5'],['AI-Cast UGC B: Mirror Selfie','pop','#B9A3F0'],['AI-Cast UGC C: Self Demonstration','split','#F4F1E4']] },
+  { id:'talking-head', name:'Talking Head', art:'behind', c:'#FFF21A', line:'You talking, styled so people keep watching.',
+    who:'Coaches, founders and educators who film themselves.', give:'A cut talking clip', get:'A styled talking-head Reel in the template you choose', note:'Framing, lighting and headroom are checked first.',
+    styles:[['Big-Word App Cards','avatar','#F0803C'],['Black-Stage Pop-Out','pop','#F0503C'],['Chrome Serif Text','serif','#C9CCD2'],['Dark Spotlight Text','spot','#FFF21A'],['Demo Board Shorts','board','#FFF21A'],['Flower Collage Intro','collage','#F0803C'],['Giant Text Behind Head','behind','#FFF21A'],['Glass UI Graphics','glass','#6EC1F5'],['Glowing Keywords','glow','#7FD6C2'],['Gradient Backdrop Explainer','presenter','#F27F9B'],['Numbered List Overlay','list','#B9A3F0'],['Paper Pop-Out','pop','#F4F1E4'],['Scrapbook Collage','collage','#7FD6C2'],['Split-Screen Whiteboard','split','#F4F1E4'],['Stacked Word Captions','stack','#F0803C'],['Video-on-Top Reaction','react','#6EC1F5']] },
+  { id:'ai-avatar-explainer', name:'AI Avatar Explainer', art:'cartoon', c:'#6EC1F5', line:'An avatar explains your service for you.',
+    who:'Businesses that want to explain a service without filming.', give:'Topic or script, plus avatar and logo', get:'An avatar-presented explainer Reel', note:'The centre of the frame is kept for visuals.',
+    styles:[['AI Explainer Content System','cartoon','#6EC1F5'],['Avatar-Based Kinetic','avatar','#FFF21A'],['Avatar World Variants','cartoon','#F27F9B'],['Avatar Kinetic','avatar','#7FD6C2']] },
+  { id:'saas-product-explainer', name:'SaaS Product Explainer', art:'saas', c:'#C9CCD2', line:'Your app, shown with its exact screens.',
+    who:'App and SaaS teams, and tool builders.', give:'App screens or a recording, plus your logo', get:'A product demo or promo video', note:'Your screens are used exactly as supplied.',
+    styles:[['SaaS Product Demo','saas','#6EC1F5'],['Product Launch Promo','product','#F27F9B'],['App Promo Phone','glass','#7FD6C2'],['Pricing & Comparison Explainer','list','#B9A3F0']] },
+  { id:'reference-copier', name:'Reference Copier', art:'ref', c:'#6EC1F5', line:'Saw a Reel you like? Get that style.',
+    who:'Anyone who saw a Reel and wants that style.', give:'The reference Reel and your raw clip', get:'Your content rebuilt in that style system', note:'Never their footage or their script.',
+    styles:[['Decode-and-Handoff','ref','#6EC1F5'],['10-Layer Reference Decode','board','#FFF21A']] }
 ];
-const L = (g, s) => s.split('|').map(x => { const [name, art, c] = x.split(':'); return { g, name, art, c: '#' + c }; });
-// Style groups kept in the file but not shown on the site. Empty the list to bring YouTube back,
-// then set the count in the #styles heading in index.html to thirty-two.
-const HIDDEN = ['YouTube'];
-const LIBRARY = [
-  ...L('On camera', 'Giant Text Behind Head:behind:FFF21A|Glass UI Graphics:glass:6EC1F5|Stacked Word Captions:stack:F0803C|Glowing Keywords:glow:7FD6C2|Chrome Serif Text:serif:C9CCD2|Dark Spotlight Text:spot:FFF21A|Gradient Backdrop Explainer:presenter:F27F9B|Split-Screen Whiteboard:split:F4F1E4|Numbered List Overlay:list:B9A3F0|Black-Stage Pop-Out:pop:F0503C|Scrapbook Collage:collage:7FD6C2|Video-on-Top Reaction:react:6EC1F5|Big-Word App Cards:avatar:F0803C|Paper Pop-Out:pop:F4F1E4|Demo Board Shorts:board:FFF21A|Long Video to Reels:wide:F0503C'),
-  ...L('Faceless', 'Product Launch Promo:product:F27F9B|SaaS Product Demo:saas:6EC1F5|Faceless B-Roll Reel:land:F0803C|Narrated Motion Graphics:cgi:FFF21A|Paper Cutout Explainer:collage:F4F1E4|Clean Grey Explainer:saas:C9CCD2|Feature News Reel:news:F0503C|Museum Poster Reel:serif:F0C46C|Dreamy Landscape Explainer:land:B9A3F0'),
-  ...L('Podcast', 'Podcast Clip Styles:podcast:FFF21A'),
-  ...L('YouTube', 'Full Edit:wide:FFF21A|Hook Intro:spot:F0503C|B-Roll Edit:land:7FD6C2|Simple Cuts:wide:6EC1F5|Split Captions:split:F27F9B|Flower Collage Intro:collage:F0803C')
-].filter(l => !HIDDEN.includes(l.g));
-const WORKFLOWS = [
-  { name:'Reference Copier', agent:'copier', art:'ref', c:'#6EC1F5', line:'Copy that viral reel', text:'Send a reference video. We recreate its style, motion graphics, layout, timing and lighting with your content. Style system only, and similarity scored.' },
-  { name:'Raw Video Editor', agent:'editor', art:'raw', c:'#F0503C', line:'Polish my raw footage', text:'Send raw footage. We remove silences, add jump cuts, captions and B-roll, and restructure it hook-first in any on-camera style. Podcast clipping and long-video-to-Reels too.' },
-  { name:'UGC / Product Ad', agent:'stockist', art:'product', c:'#B9A3F0', line:'Sell my product', text:'Send a script and a product. You get a UGC-style ad, a CGI product hero, a UI or app demo, and a comment-keyword CTA.' }
+const STYLES = DIVISIONS.flatMap(d => d.styles.filter(s => !HIDDEN.test(s[0])).map(([name, art, c]) => ({ name, art, c, g: d.name })));
+
+/* Skill packs: the creator path */
+const PACKS = [
+  { name:'What’s in the ZIP', job:'direction', art:'zip', c:'#7FD6C2', text:'One ZIP per division: the skill for Claude, its styles and templates, the six job guides for that division, and a user guide.' },
+  { name:'Install it once', job:'pacing', art:'path', c:'#B9A3F0', text:'Upload the ZIP as a skill in Claude. For Claude Code on Windows, unzip it into %USERPROFILE%\\.claude\\skills\\ instead.' },
+  { name:'Name a style and send a clip', job:'captions', art:'ask', c:'#6EC1F5', text:'“Use studio-master-talking-head, dark-spotlight-text style. Here is my clip. Check the shot and lighting first, show me the cut list before rendering.”' }
 ];
+const NEEDS = ['A Claude plan that supports skills or Claude Code','A computer that can render video','AI clone, CGI and UGC casting styles need connected tools. You pay those providers for credits; the pack does not include them','Some styles need a test render on your setup before you rely on them','You approve the plan before any long render or paid generation','A pack is a set of instructions for Claude. It is not an app and does not edit by itself'];
+
 // Tools shown in the tabs: tab name, host character, then [icon file in assets/tools, name, what it does]. No icon = the name is set large
 const TOOLS = [
-  ['Video', 'stockist', [['higgsfield','Higgsfield','Cinematic shots and camera moves'], ['googleflow','Google Flow','Scenes and connected clips'], ['muse','Muse','Video clips from a prompt'], ['midjourney','Midjourney','Look frames and visual style']]],
-  ['LLM brain', 'producer', [['claude','Claude','The brain behind the team: planning, scripts and checks']]],
-  ['Editing', 'editor', [['','VN','Quick cuts for Reels'], ['premiere','Premiere Pro','Full timeline edits'], ['davinci','DaVinci Resolve','Colour grade and finish']]],
-  ['Voice and sound', 'media', [['elevenlabs','ElevenLabs','Voiceover and sound'], ['voicestudio','VoiceStudio','Voice creation']]]
+  ['Video', 'shot', [['higgsfield','Higgsfield','Cinematic shots and camera moves'], ['googleflow','Google Flow','Scenes and connected clips'], ['muse','Muse','Video clips from a prompt'], ['midjourney','Midjourney','Look frames and visual style']]],
+  ['LLM brain', 'direction', [['claude','Claude','Planning, scripts and checks']]],
+  ['Editing', 'pacing', [['','VN','Quick cuts for Reels'], ['premiere','Premiere Pro','Full timeline edits'], ['davinci','DaVinci Resolve','Colour grade and finish']]],
+  ['Voice and sound', 'sound', [['elevenlabs','ElevenLabs','Voiceover and sound'], ['voicestudio','VoiceStudio','Voice creation']]]
 ];
 const STEPS = [
-  ['producer','Intake','Share your goal, topic, logo, colours, footage and deadline. Style, format and budget are confirmed before any paid generation.'],
-  ['narrator','Script','A fact-checked script with the hook in the first 2 seconds, or your exact script kept word for word.'],
-  ['analyser','Style','Pick from 38+ styles or send a reference. It becomes a shot plan: scenes, timing, layout, motion, lighting.'],
-  ['stockist','Assets','The library is checked before anything is generated. Your logo and labels are layered in, never redrawn.'],
-  ['editor','Edit','Hook-first structure, jump cuts and B-roll, with a visual event every 0.5 to 1.5 seconds.'],
-  ['specialist','Captions','Word-by-word kinetic captions, spell-checked and clear of the platform buttons.'],
-  ['media','Voice and music','Voice cast to your brand, music ducked under it, and no dialogue gap over about 0.4 seconds unless it is deliberate.'],
-  ['light','Lighting and colour','Key, fill and rim light, contact shadows, white balance and a final grade.'],
-  ['stylist','Brand theme','Only the colour tokens change, so the style stays intact. Contrast is checked and your profile is saved.'],
-  ['qc','Quality control','Every frame is checked against the brief. Below 92/100 it goes back for fixes.'],
-  ['producer','Delivery','HD video, cover frame, ready-to-post caption, hashtags and posting guidance.']
+  ['direction','Send','Your clip, product photos, app screens, script or a reference link. Whatever you have.'],
+  ['direction','Direction & Script','We agree the hook, the words and the call to action. You approve before we edit.'],
+  ['shot','Shot, Lighting & Composition','We check framing and light. If a reshoot would save the video, we tell you first.'],
+  ['pacing','Pacing & Edit','Dead air out, best takes in, story in order.'],
+  ['captions','Captions, Graphics & Motion','Readable on mute, graphics on the spoken word, your exact logo and labels, your brand colours.'],
+  ['sound','Sound','Voice clear, music matched and kept under it, effects on the beats.'],
+  ['check','Final Check','We check it frame by frame, then send your delivery pack. Nothing is posted without your approval.']
 ];
-const RULES = ['Your exact logo and product label, never redrawn.','No pasted lips on a still avatar.','No invented proof, prices, results, testimonials or client names.','Licensed assets only. Reference copying means the style system only.','Cost estimated before paid generation. No surprise spend.','Nothing is posted without your approval.'];
-const CAPS = ['UGC-style content and product ads','Talking-head editing, raw footage to polished Reel','Realistic AI presenter explainers, with tools and credits confirmed at intake','Faceless explainers, CGI product commercials and motion graphics','Podcast clips, YouTube edits and long-to-short clipping','Brand-themed series: same style, your colours'];
+const RULES = ['Every video gets all six jobs. Nothing is skipped to save time.','Your exact logo, product label and app screens. Never redrawn by AI.','Your brand colours on any style, without changing the style itself.','Captions readable on mute, clear of the face and inside safe zones.','Music matched to the piece and always kept under the voice.','A final check of spelling, logo, audio and frozen frames before delivery.'];
 const GOALS = [
-  ['Sell a product','Sell',['Product Launch Promo','UGC / Product Ad','Realistic Live Visual']],
-  ['Explain a service','Explain',['Avatar Kinetic','FXJ Kinetic CGI','SaaS Product Demo']],
-  ['Edit my raw footage','Edit my footage',['Raw Video Editor','Glowing Keywords','Stacked Word Captions']],
-  ['Copy that viral reel','Copy a reference',['Reference Copier']],
-  ['Show an AI person talking','AI presenter',['NOT REAL Presenter']],
-  ['Teach a topic','Explain',['Vox Collage','AI Explainer System','Narrated Motion Graphics']]
+  ['I have footage',['Raw Footage Editor','Talking Head','UGC']],
+  ['I have a product',['CGI Commercial','UGC','Faceless']],
+  ['I have an app',['SaaS Product Explainer','AI Avatar Explainer','Faceless']],
+  ['I have a reference',['Reference Copier']],
+  ['I only have a topic',['Faceless','AI Avatar Explainer']],
+  ['I want an AI version of me',['NOT REAL / AI Clone']]
 ];
 const CASES = [
-  ['Supplement or e-commerce store launch','Product videos, UGC ads and store launch content.','UGC / Product Ad','stockist'],
-  ['Gym or local business enquiries','Reels built around a comment-keyword CTA.','Avatar Kinetic','producer'],
-  ['Creator talking-head series','Raw footage in, one consistent look out.','Raw Video Editor','editor'],
-  ['Podcast to clips','Long conversations cut into short vertical clips.','Podcast Clip Styles','media'],
-  ['Agency white-label production','Extra production capacity, themed to each client.','Help me choose','stylist']
+  ['Product brand or online store','Product photos in, a CGI hero video or ad out.','CGI Commercial','shot'],
+  ['Gym, café, salon or clinic','Explain what you offer without going on camera.','Faceless','captions'],
+  ['Creator, coach or founder','Your talking clip, styled in one template.','Talking Head','pacing'],
+  ['App or SaaS team','A demo or launch promo with your exact screens.','SaaS Product Explainer','direction'],
+  ['Agency that needs extra editing','More editing capacity when your team is full.','Not sure yet','sound']
 ];
-const FAQ = [
-  ['What do I need to provide?','A topic or script, your logo, your brand colours, and footage if you have any. The Producer asks for anything else at intake.'],
-  ['Can you copy a reference reel’s style?','Yes. We rebuild the style system, meaning layout, motion, timing and lighting, with your content. We never reuse someone else’s footage or script.'],
-  ['Will my logo and colours stay exact?','Yes. Your logo is layered in as supplied and never redrawn. Your colours are applied as a theme, so the style itself does not change.'],
-  ['Do you make AI presenter videos?','Yes, with connected AI presenter tools. Availability and credits are confirmed at intake.'],
-  ['What do I receive?','An HD video (1080×1920 for vertical), a cover frame, a ready-to-post caption, hashtags and posting guidance.'],
-  ['How do revisions work?','Revisions are handled against the QC report. Ask the Producer about revision rounds when you send your idea.'],
-  ['What does it cost?','Pricing is by enquiry for now. The cost is estimated before any paid generation, so there is no surprise spend.'],
-  ['Can I buy Studio Master as a skill?','Not yet. Today it is the system behind Motive9’s client videos.']
-];
-
+const FAQ = {
+  'If we edit for you': [
+    ['What do I need to send?','Whatever you have: a clip, product photos, app screens, a script or a reference link. We reply with the style we’d use and anything else we need.'],
+    ['Can you copy a reference Reel’s style?','Yes. We rebuild its style system with your content. We never reuse someone else’s footage or script.'],
+    ['Will my logo and colours stay exact?','Yes. Your logo, product label and app screens are composited as supplied, never redrawn by AI. Your colours are applied without changing the style.'],
+    ['Do you make AI presenter videos?','Yes, with the presenter’s consent and the AI disclosed in the hook. It needs connected tools, so we confirm availability and credits first.'],
+    ['What do I receive?','A finished video, 1080×1920 vertical unless we agree otherwise, and a cover frame.'],
+    ['What does it cost, and how do revisions work?','Send your idea and we reply with a quote. Ask about revisions and timing in the same message.'],
+    ['Do you work in Kannada?','Yes, in English or Kannada.']
+  ],
+  'If you edit in Claude': [
+    ['Is Studio Master an app?','No. There is no software, login or dashboard. A skill pack is a set of instructions and workflows that Claude follows.'],
+    ['Can I buy a skill pack today?','Not yet. Tell us which division you want through the form below.'],
+    ['What do I need to run one?','A Claude plan that supports skills or Claude Code, and a computer that can render video.'],
+    ['Are AI generation credits included?','No. AI clone, CGI and UGC casting styles use connected tools, and you pay those providers directly.'],
+    ['Can I mix two styles in one video?','No. One style controls the layout, type, transitions and sound of each video, so it stays consistent.']
+  ]
+};
 
 /* Films shown in the hero ring, the work section and the player. */
+const FILM_LABEL = 'CGI Commercial: Hero Product';
 const FILMS = [
-  { id:'bevazza', name:'Bevazza', text:'Four flavours, one splash each, one line-up.', src:'assets/work/bevazza.mp4', still:'pop', by:'stockist', secs:20 },
-  { id:'fresco1', name:'Fresco Mango and Orange', text:'Fruit breaks apart and lands as the finished cup.', src:'assets/work/fresco1.mp4', still:'mango', by:'light', secs:15 },
-  { id:'fresco2', name:'Fresco Pineapple', text:'A garden splash that ends on the full range.', src:'assets/work/fresco2.mp4', still:'pineapple', by:'media', secs:15 }
+  { id:'bevazza', name:'Bevazza', text:'Four flavours, one splash each, one line-up.', src:'assets/work/bevazza.mp4', still:'pop', by:'direction', secs:20 },
+  { id:'fresco1', name:'Fresco Mango and Orange', text:'Fruit breaks apart and lands as the finished cup.', src:'assets/work/fresco1.mp4', still:'mango', by:'shot', secs:15 },
+  { id:'fresco2', name:'Fresco Pineapple', text:'A garden splash that ends on the full range.', src:'assets/work/fresco2.mp4', still:'pineapple', by:'sound', secs:15 }
 ];
 const RING = [['pop',0],['mango',1],['strawberry',0],['pineapple',2],['blueberry',0],['orange',1],['guava',0],['trio',2],['range',0]];
 
@@ -109,7 +126,7 @@ const DESK = {
   captions: [[2.4,4,'Meet Bevazza'],[7,9,'Made to pop'],[9.4,10.45,'Chilli guava'],[10.6,11.9,'Strawberry'],[11.9,13.43,'Cranberry'],[13.43,15,'Blueberry'],[16,17,'Zero alcohol'],[17,18,'Full vibe'],[18,20.01,'Bevazza']],
   sound: [4,22,100,88,54,72,72,55,74,84,71,57,18,3,3,25,16,83,73,67,80,69,95,78,28,66,58,68,30,34,10,9,6,30,74,74,32,10,31,53,81,22,17,34,61,69,23,12,22,77,59,16,17,8,3,28,28,66,96,53,29,26,79,55,19,55,70,20,20,15,8,3],
   brief: 'Make a CGI product film for our drink range. Vertical, fast, end on the line-up.',
-  jobs: [['analyser','Plans seven shots'],['stockist','Preps cans, fruit and splash'],['editor','Cuts to the beat'],['specialist','Sets every caption'],['media','Mixes music and effects'],['qc','Checks the final frame']],
+  jobs: [['direction','Plans seven shots'],['shot','Lights cans, fruit and splash'],['pacing','Cuts to the beat'],['captions','Sets every caption'],['sound','Mixes music and effects'],['check','Checks the final frame']],
   facts: [['Format','720 × 1280'],['Length','20 seconds'],['Shots','7'],['Average shot','2.9 seconds'],['Captions','9'],['Frame rate','30 fps']],
   colours: ['#C0CF9A','#E9495E','#820019','#38027D','#AC1435']
 };

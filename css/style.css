@@ -223,4 +223,4 @@ h1 small{display:block;font-size:.46em;line-height:1.15;letter-spacing:-.03em;ma
 @media(max-width:700px){.group{width:calc(100% + 24px);margin:-10px -12px 18px;aspect-ratio:1900/690;object-fit:cover;object-position:50% 0}.crew .you{grid-column:auto;grid-row:span 2;height:auto;width:62vw}.you b{font-size:38px!important}
 .house.solo{display:block}.hs.one{grid-template-columns:minmax(0,1fr)}.hs.one .art{aspect-ratio:16/11}.one .duo .btn{flex:1 1 100%}.hs .see,.duo .mk{min-height:44px;display:flex;align-items:center;padding:0}}
 @media(max-width:700px){.crew>:nth-child(1){order:1}.crew>:nth-child(4){order:2}.crew>:nth-child(2){order:3}.crew>:nth-child(5){order:4}.crew>:nth-child(3){order:5}.crew>:nth-child(6){order:6}.crew>.you{order:7}}
-@media(min-width:621px) and (max-width:700px){.crew .ag{height:340px}}
+@media(min-width:621px) and (max-width:819px){.crew button.ag{height:348px}}

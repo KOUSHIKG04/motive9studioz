@@ -60,10 +60,11 @@ export function useRingSpin(ringRef: RefObject<HTMLDivElement | null>, count: nu
       else videos[i].pause();
     };
 
-    /** Phones load and play only the clip in front, once the ring has slowed down. */
-    const mayPlay = (angle: number) => {
+    /** Every card in view plays. A phone shows only a few, so the ones past its edges wait. */
+    const mayPlay = (angle: number, radius: number, width: number) => {
       if (!onScreen || saveData) return false;
-      return !isPhone() || (Math.abs(velocity) < 0.2 && Math.abs(angle) < step * 0.6);
+      const centre = radius * Math.sin((Math.abs(angle) * Math.PI) / 180);
+      return !isPhone() || centre - width / 2 < innerWidth / 2;
     };
 
     const place = () => {
@@ -73,7 +74,7 @@ export function useRingSpin(ringRef: RefObject<HTMLDivElement | null>, count: nu
       cards.forEach((card, i) => {
         const angle = angleOf(i);
         const visible = Math.abs(angle) < VISIBLE_ANGLE;
-        setPlaying(i, visible && mayPlay(angle));
+        setPlaying(i, visible && mayPlay(angle, radius, width));
         card.style.visibility = visible ? 'visible' : 'hidden';
         if (visible) card.style.transform = `rotateY(${-angle}deg) translateZ(${-radius}px)`;
       });

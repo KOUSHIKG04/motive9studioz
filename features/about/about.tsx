@@ -44,12 +44,14 @@ export function About() {
           <ButtonLink look="dark" href="#workflows" trackAs="path_creator">
             See the packs
           </ButtonLink>
-          <Image
-            src="/assets/pack/pack-2.webp"
-            alt="Studio Master skill pack, a yellow quilted case with the M9 logo"
-            width={1024}
-            height={1024}
-          />
+          <div className="pouch">
+            <Image
+              src="/assets/pack/pouch.webp"
+              alt="Studio Master skill pack, a yellow quilted case with the M9 logo"
+              width={480}
+              height={618}
+            />
+          </div>
         </Reveal>
       </div>
       <ToolTabs />

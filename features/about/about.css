@@ -33,14 +33,44 @@
   font-size: 19px;
 }
 
-.old img {
+/* The pack as a small object standing in the free space of the card. */
+.pouch {
+  position: relative;
+  width: clamp(150px, 15vw, 190px);
+  margin: auto;
+  padding-top: 32px;
+}
+
+.pouch img {
+  position: relative;
+  z-index: 1;
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 16/11;
-  object-fit: cover;
-  border-radius: 26px;
-  margin-top: 28px;
+}
+
+/* Its shadow on the ground: dark where it touches, soft further out. */
+.pouch::before,
+.pouch::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  border-radius: 50%;
+  transform: translateX(-50%);
+}
+
+.pouch::before {
+  bottom: -20px;
+  width: 136%;
+  height: 40px;
+  background: radial-gradient(closest-side, rgba(70, 52, 0, 0.42), transparent);
+}
+
+.pouch::after {
+  bottom: -7px;
+  width: 88%;
+  height: 16px;
+  background: radial-gradient(closest-side, rgba(20, 14, 0, 0.75), transparent);
 }
 
 .new {

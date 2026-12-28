@@ -1,0 +1,18 @@
+{
+  "include": ["app", "features", "components", "hooks", "lib"],
+  "autoDetect": true,
+  "noCycles": true,
+  "rules": [
+    { "name": "Features stay independent", "isolate": "features/*" },
+    {
+      "name": "Shared components stay generic",
+      "from": "components/**",
+      "disallow": ["features/**", "app/**"]
+    },
+    {
+      "name": "Content and helpers know nothing of the interface",
+      "from": "lib/**",
+      "disallow": ["components/**", "features/**", "app/**", "hooks/**"]
+    }
+  ]
+}

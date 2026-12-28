@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://motive9studiomaster.vercel.app/sitemap.xml

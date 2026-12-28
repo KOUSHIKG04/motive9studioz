@@ -1,0 +1,450 @@
+/* Colours, base elements, and the pieces more than one section uses. */
+:root {
+  color-scheme: light;
+  --y: #fff21a;
+  --pale: #fff98c;
+  --k: #171717;
+  --k2: #242424;
+  --mute: rgba(23, 23, 23, 0.7);
+  --fade: rgba(23, 23, 23, 0.56);
+  --g: max(20px, calc((100vw - 1240px) / 2));
+  --out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 92px;
+  scrollbar-color: var(--k) var(--y);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* Every control below has its own pressed state instead. */
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  background: var(--y);
+  color: var(--k);
+  font:
+    500 17px/1.5 var(--font-inter),
+    Poppins,
+    system-ui,
+    sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--k);
+  color: var(--y);
+}
+
+/* The same colours the other way round, on the dark blocks. */
+:is(.dark, .panel, .desk, .stage, .new, .pack, .hs, footer, h1 span)::selection,
+:is(.panel, .desk, .stage, .new, .pack, .hs, footer, h1 span) ::selection {
+  background: var(--y);
+  color: var(--k);
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2 {
+  font-weight: 700;
+  letter-spacing: -0.042em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(42px, 5.3vw, 78px);
+}
+
+h2 {
+  font-size: clamp(36px, 4.5vw, 62px);
+}
+
+h1 span,
+h2 span {
+  color: var(--fade);
+}
+
+h3 {
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a,
+button,
+summary {
+  touch-action: manipulation;
+}
+
+button,
+summary,
+.btn {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+button {
+  cursor: pointer;
+  border: 0;
+  background: none;
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+svg {
+  display: block;
+}
+
+.puff {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  -webkit-user-drag: none;
+}
+
+.skip {
+  position: fixed;
+  top: -60px;
+  left: 12px;
+  z-index: 50;
+  background: var(--k);
+  color: #fff;
+  padding: 12px;
+}
+
+.skip:focus {
+  top: 12px;
+}
+
+.wrap {
+  padding: clamp(72px, 9vw, 140px) var(--g) 0;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 0 24px;
+  border-radius: 25px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1),
+    translate 0.25s var(--out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+    transform: scale(1.045);
+  }
+}
+
+.btn:active {
+  transform: scale(0.97);
+  transition-duration: 0.1s;
+}
+
+.dark {
+  background: var(--k);
+  color: #fff;
+}
+
+.yellow {
+  background: var(--y);
+  color: var(--k);
+}
+
+.line {
+  border: 2px solid #555;
+  color: #fff;
+}
+
+.m9 {
+  display: block;
+  aspect-ratio: 1640/940;
+}
+
+.m9 svg {
+  width: 100%;
+  height: 100%;
+}
+
+.ctas {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  justify-content: center;
+  width: max-content;
+  max-width: calc(100% - 40px);
+  margin: 14px auto 0;
+}
+
+@keyframes hop {
+  0%,
+  60%,
+  100% {
+    transform: none;
+    transform-origin: 50% 96%;
+  }
+  68% {
+    transform: scale(1.05, 0.93);
+    transform-origin: 50% 96%;
+  }
+  80% {
+    transform: translateY(-22px) scale(0.97, 1.04);
+    transform-origin: 50% 96%;
+  }
+  92% {
+    transform: scale(1.04, 0.95);
+    transform-origin: 50% 96%;
+  }
+}
+
+.head {
+  text-align: center;
+  max-width: 860px;
+  margin: 0 auto 48px;
+}
+
+.head.left {
+  text-align: left;
+  margin-left: 0;
+}
+
+.head > p:last-child:not(.host) {
+  margin-top: 16px;
+  opacity: 0.75;
+}
+
+.host {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.host .puff {
+  width: 58px;
+  margin: -8px -4px -8px -8px;
+}
+
+.chips [aria-selected='true'] {
+  background: var(--k);
+  color: #fff;
+}
+
+.panelwrap {
+  padding: clamp(72px, 9vw, 140px) 14px 0;
+}
+
+.panel {
+  background: var(--k);
+  color: #fff;
+  border-radius: 44px;
+  padding: clamp(48px, 6vw, 88px) max(20px, calc((100vw - 1268px) / 2));
+}
+
+.panel h2 span {
+  color: var(--y);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 26px;
+}
+
+.chips button {
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: 23px;
+  font-weight: 600;
+  background: var(--pale);
+}
+
+.chips button,
+.goals button {
+  transition:
+    transform 0.16s var(--out),
+    background-color 0.16s,
+    color 0.16s;
+}
+
+.chips button:active,
+.goals button:active {
+  transform: scale(0.96);
+}
+
+.chips button[aria-pressed='true'] {
+  background: var(--k);
+  color: #fff;
+}
+
+.mk {
+  margin-top: auto;
+  padding: 12px 0 0;
+  min-height: 44px;
+  text-align: left;
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
+  transition: opacity 0.16s;
+}
+
+.mk:active {
+  opacity: 0.6;
+}
+
+@keyframes rec {
+  from {
+    transform: translateY(26px) rotate(3deg);
+  }
+}
+
+@media (max-width: 620px) {
+  .panel {
+    border-radius: 34px;
+  }
+}
+
+.wd {
+  white-space: nowrap;
+  display: inline-block;
+  overflow: clip;
+  overflow-clip-margin: 0.02em;
+  padding: 0.08em 0.05em 0.16em;
+  margin: -0.08em -0.05em -0.16em;
+  font-style: normal;
+  vertical-align: top;
+}
+
+.wd i {
+  display: inline-block;
+  font-style: normal;
+  transform: translateY(112%) rotate(7deg);
+  transform-origin: 0 100%;
+  transition: transform 0.75s cubic-bezier(0.2, 1.1, 0.3, 1);
+}
+
+.seen .wd i {
+  transform: none;
+}
+
+.host .puff {
+  transition: transform 0.6s 0.1s cubic-bezier(0.3, 1.9, 0.5, 1);
+}
+
+.host:not(.seen) .puff {
+  transform: scale(0.2) rotate(-50deg);
+}
+
+@keyframes kin {
+  0% {
+    transform: scale(0);
+  }
+  10% {
+    transform: scale(1.15);
+  }
+  16%,
+  88% {
+    transform: none;
+  }
+  96%,
+  100% {
+    transform: scale(0);
+  }
+}
+
+@keyframes beat {
+  to {
+    transform: scaleY(0.45);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@media (max-width: 700px) {
+  .head {
+    margin-bottom: 32px;
+  }
+  .wrap,
+  .panelwrap {
+    padding-top: 64px;
+  }
+  .panel {
+    padding-block: 44px;
+  }
+  .mk {
+    flex: none;
+  }
+}
+
+/* Nothing waits for a scroll when motion is reduced or scripts are off. */
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .wd i,
+  .host:not(.seen) .puff {
+    transform: none;
+  }
+}

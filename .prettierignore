@@ -1,0 +1,5 @@
+.next/
+.claude/
+public/
+package-lock.json
+skills-lock.json

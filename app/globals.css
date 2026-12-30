@@ -140,11 +140,24 @@ svg {
 }
 
 .puff {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.puff img,
+.teampic img {
   display: block;
   width: 100%;
   height: auto;
-  object-fit: contain;
   -webkit-user-drag: none;
+}
+
+.teampic {
+  position: relative;
+  overflow: hidden;
 }
 
 .skip {

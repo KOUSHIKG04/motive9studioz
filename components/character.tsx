@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { LiveEyes } from '@/components/live-eyes/live-eyes';
 import type { JobId } from '@/lib/content/jobs';
 
 type Props = {
@@ -11,14 +12,16 @@ type Props = {
 /** The character that stands for one of the six jobs. Decorative, so it is hidden from screen readers. */
 export function Character({ id, className = '', eager = false }: Props) {
   return (
-    <Image
-      className={`puff ${className}`.trim()}
-      src={`/assets/team/${id}.webp`}
-      alt=""
-      width={640}
-      height={640}
-      loading={eager ? 'eager' : 'lazy'}
-      draggable={false}
-    />
+    <span className={`puff ${className}`.trim()}>
+      <Image
+        src={`/assets/team/body/${id}.webp`}
+        alt=""
+        width={640}
+        height={640}
+        loading={eager ? 'eager' : 'lazy'}
+        draggable={false}
+      />
+      <LiveEyes job={id} />
+    </span>
   );
 }

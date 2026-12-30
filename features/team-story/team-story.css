@@ -29,15 +29,15 @@
   filter: drop-shadow(0 16px 14px rgba(60, 54, 0, 0.28));
 }
 
-#fly .idle img {
+#fly .idle .puff {
   animation: hop 1.9s ease-in-out infinite;
 }
 
-#fly > :nth-child(2n) img {
+#fly > :nth-child(2n) .puff {
   animation-delay: -0.7s;
 }
 
-#fly > :nth-child(3n) img {
+#fly > :nth-child(3n) .puff {
   animation-delay: -1.2s;
 }
 

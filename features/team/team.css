@@ -267,8 +267,6 @@
     max-width: none;
     margin: -10px -12px 18px;
     aspect-ratio: 1900/690;
-    object-fit: cover;
-    object-position: 50% 0;
   }
   .crew > :nth-child(1) {
     order: 1;

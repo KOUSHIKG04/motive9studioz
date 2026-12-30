@@ -3,6 +3,7 @@ import { ChooseButton } from '@/components/enquiry/choose-button';
 import { WANTS_EDITING } from '@/components/enquiry/enquiry-provider';
 import { Reveal } from '@/components/motion/reveal';
 import { ButtonLink } from '@/components/ui/button';
+import { TeamPicture } from '@/components/team-picture';
 import { Host, SectionHeading } from '@/components/ui/section-heading';
 import { ToolTabs } from './tool-tabs';
 import './about.css';
@@ -27,12 +28,10 @@ export function About() {
           <ChooseButton look="yellow" choice={{ want: WANTS_EDITING }}>
             Start a video
           </ChooseButton>
-          <Image
+          <TeamPicture
             className="lineup"
-            src="/assets/team/six.webp"
+            picture="six"
             alt="The six Studio Master characters standing in one row"
-            width={1900}
-            height={712}
           />
         </Reveal>
         <Reveal as="div" className="old" index={1}>
